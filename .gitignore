@@ -1,0 +1,10 @@
+data/amazon-purchases.csv
+data/*.part.*
+rerun/
+rerun_checks/
+rerun_seeds/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.ruff_cache/

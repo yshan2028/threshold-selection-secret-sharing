@@ -1,0 +1,18 @@
+{
+  "base_seed": 40000000,
+  "heldout_runs_per_context_cell": 1000,
+  "calibration_runs": 1000,
+  "family_alpha": 0.05,
+  "response_slots": 3,
+  "module_sha256": "4e9a06608dd22519652e32337c12a1e8a3d3b3145200028b66070425226e67e6",
+  "script_sha256": "61cf9f86a2bf4f8e3c7248ba859b1af50b802176838be1356a48708f72b2ffb1",
+  "data_sha256": "6efb098a6e01a9acb6e215402a450f4a848ed1b102ca016f9be6c4f03c585e1e",
+  "heldout_context_counts": {
+    "low": 98851,
+    "middle": 96649,
+    "high": 92781
+  },
+  "first_30_runs_check": "passed (response counts, selector, t5, ceil(0.6n), ceil(0.8n) outcomes equal the 30-block records)",
+  "python": "3.12.15 (main, Oct 21 2026, 01:13:23) [GCC 14.2.0]",
+  "elapsed_seconds": 21.07614088500003
+}

@@ -1,0 +1,77 @@
+{
+  "record_type": "workload_manifest",
+  "purpose": "Identity, date window and observation unit of the public workload used in the study.",
+  "source": {
+    "dataset_title": "Open E-Commerce 1.0: Five Years of Crowdsourced U.S. Amazon Purchase Histories with User Demographics",
+    "repository": "Harvard Dataverse",
+    "version": "1.0",
+    "doi": "10.7910/DVN/YGLYDY",
+    "datafile_id": 7616235,
+    "datafile": "amazon-purchases.csv",
+    "access_url": "https://dataverse.harvard.edu/api/access/datafile/7616235",
+    "licence": "CC0 1.0 Universal",
+    "source_metadata_checked": "2026-09-28"
+  },
+  "local_file": {
+    "path": "data/amazon-purchases.csv",
+    "bytes": 313070173,
+    "md5": "3549d72735b1211ab009ff0177b94bd9",
+    "sha256": "6efb098a6e01a9acb6e215402a450f4a848ed1b102ca016f9be6c4f03c585e1e",
+    "dataverse_checksum_verified": true
+  },
+  "full_file_screen": {
+    "rows": 1850717,
+    "unparseable_order_dates": 0,
+    "event_date_min": "2018-01-01",
+    "event_date_max": "2024-08-15",
+    "source_columns": [
+      "Order Date",
+      "Purchase Price Per Unit",
+      "Quantity",
+      "Shipping Address State",
+      "Title",
+      "ASIN/ISBN (Product Code)",
+      "Category",
+      "Survey ResponseID"
+    ]
+  },
+  "study_slice": {
+    "event_date_start_inclusive": "2020-09-28",
+    "event_date_end_inclusive": "2022-10-31",
+    "records": 965866,
+    "distinct_survey_response_ids": 4968,
+    "rows_by_year": {
+      "2020": 129501,
+      "2021": 467870,
+      "2022": 368495
+    },
+    "missing_values_in_slice": {
+      "Title": 28774,
+      "Category": 28696,
+      "Shipping Address State": 46497,
+      "ASIN/ISBN (Product Code)": 418
+    }
+  },
+  "observation_unit": {
+    "unit": "one purchase-history row at the native released-file grain",
+    "parent_order_reconstruction": false,
+    "basket_aggregation": false,
+    "survey_response_id_use": "respondent-level calibration/held-out partition only; not a decision feature and not reported as a row-level identifier",
+    "reason": "The associated article describes the exported file as one row per purchased item, while the repository description uses order terminology; the released CSV contains no parent-order identifier."
+  },
+  "interpretation_boundary": {
+    "usable_for": [
+      "describing the observed purchase context",
+      "mapping documented fields to the declared decision rule",
+      "weighting descriptive context classes"
+    ],
+    "not_available_from_source": [
+      "correct threshold labels",
+      "fraud or compromise labels",
+      "custodian availability or corruption labels",
+      "production service-level targets"
+    ],
+    "additional_de_identification": false,
+    "re_identification_attempt": false
+  }
+}

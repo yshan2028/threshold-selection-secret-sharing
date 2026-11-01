@@ -1,0 +1,38 @@
+{
+  "conditions": 15,
+  "coverage_changed_conditions": 1,
+  "data_sha256": "6efb098a6e01a9acb6e215402a450f4a848ed1b102ca016f9be6c4f03c585e1e",
+  "direction_consistent_conditions": 15,
+  "interpretation_boundary": [
+    "This comparison evaluates one additional deterministic response schedule.",
+    "It does not establish stochastic process independence or external generalisation.",
+    "Changed coverage or interval values remain part of the conditional result boundary."
+  ],
+  "interval_overlap_conditions": 15,
+  "largest_positive_primary": {
+    "delta_percentage_points": 26.66666666666667,
+    "n": "5",
+    "q_pct": "60"
+  },
+  "largest_positive_second": {
+    "delta_percentage_points": 26.66666666666667,
+    "n": "5",
+    "q_pct": "60"
+  },
+  "method": {
+    "bootstrap_unit": "run_block_within_context",
+    "policy_version": "policy-v1",
+    "response_slot_policy": "union_once"
+  },
+  "primary_base_seed": 20260928,
+  "primary_dir": "rerun/primary/seed20260928",
+  "record_type": "seed_comparison",
+  "second_base_seed": 20261010,
+  "second_dir": "rerun/primary/seed20261010",
+  "selected_contexts_changed_conditions": 1,
+  "source_hashes": {
+    "comparison_csv_sha256": "17bacc1e340a883a00a289d8112728ce7c04adb5cdce834899f0b694fbf52f8d",
+    "primary_summary_sha256": "c3ce3c8ad4a224a5f4126462d97a24af8ccca609b9d9bf17d3e0a5295b4d55cf",
+    "second_summary_sha256": "1b2349e163e065aee47c2fc9eb771e3e03d40704a79e2caea148705505c229a5"
+  }
+}

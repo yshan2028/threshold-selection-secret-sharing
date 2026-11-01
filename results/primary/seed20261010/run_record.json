@@ -1,0 +1,124 @@
+{
+  "artifacts": {
+    "files": {
+      "analysis_cells.csv": "50ce9b076b9b6337e1e46607dad8bfa6751f0a88d84488c466cdf7b31b5067ea",
+      "calibration_records.json": "f4327167aa63f88888f64ab9ea8e2a5dce267a4c6552962301a055306d333a2a",
+      "decision_records.csv": "30890a0f1f1ea422d1537ba117a6cab3e9ef31e3efddda8e9b7b6294c498368b",
+      "decision_records.json": "1cec73849a50b737518ac7466356a18ea686587711f2120d17658a7c703732db",
+      "summary.csv": "1b2349e163e065aee47c2fc9eb771e3e03d40704a79e2caea148705505c229a5"
+    },
+    "module_sha256": "4e9a06608dd22519652e32337c12a1e8a3d3b3145200028b66070425226e67e6",
+    "output_dir": "rerun/primary/seed20261010",
+    "script_sha256": "2fb003157d05c0b38612bc7a520eb3d2f829ba8ca1544496cbf21c69f2da2389"
+  },
+  "data": {
+    "basket_aggregation": false,
+    "date_end_inclusive": "2022-10-31",
+    "date_start_inclusive": "2020-09-28",
+    "manifest_path": "data/manifest.json",
+    "native_observation_unit": "one released purchase-history row",
+    "parent_order_reconstruction": false,
+    "path": "data/amazon-purchases.csv",
+    "sha256": "6efb098a6e01a9acb6e215402a450f4a848ed1b102ca016f9be6c4f03c585e1e"
+  },
+  "environment": {
+    "command": "scripts/primary_run.py --base-seed 20261010 --output-dir rerun/primary/seed20261010",
+    "completed_at_utc": "2026-11-01T13:37:09.835745+00:00",
+    "elapsed_seconds": 21.685799885000023,
+    "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+    "python": "3.12.15 (main, Oct 21 2026, 01:13:23) [GCC 14.2.0]"
+  },
+  "record_type": "primary_run",
+  "scope": {
+    "comparison": "conditioned_selector_vs_fixed_threshold_5",
+    "interpretation": "controlled workload and response-condition comparison; not a production availability or security-label estimate",
+    "logical_response_schedule": {
+      "custodian_response_rule": "count_once_if_valid_in_any_slot",
+      "q_values": [
+        0.6,
+        0.8,
+        0.95
+      ],
+      "response_slot_policy": "union_once",
+      "slots": 3
+    },
+    "primary_outcome": "deadline_bounded_reconstruction_completion",
+    "reconstruction_check": {
+      "field_prime": 170141183460469231731687303715884105727,
+      "not_established": [
+        "distributed protocol security",
+        "production availability",
+        "threshold conversion",
+        "joint-view confidentiality"
+      ],
+      "purpose": "local correctness check for matched completion trials",
+      "scheme": "standard Shamir sharing over a fixed prime field"
+    }
+  },
+  "specification": {
+    "base_seed": 20261010,
+    "bootstrap_resamples": 2000,
+    "bootstrap_unit": "run_block_within_context",
+    "calibration_fraction_by_respondent": 0.7,
+    "calibration_runs_per_n_q": 1000,
+    "candidate_thresholds": "2..n",
+    "committee_sizes": [
+      5,
+      7,
+      9,
+      11,
+      15
+    ],
+    "context_policy": {
+      "high": {
+        "p_min": 0.95,
+        "threshold_rule": "ceil(0.8*n)"
+      },
+      "low": {
+        "p_min": 0.8,
+        "threshold_rule": "2"
+      },
+      "middle": {
+        "p_min": 0.9,
+        "threshold_rule": "ceil(0.6*n)"
+      }
+    },
+    "family_alpha": 0.05,
+    "fixed_threshold": 5,
+    "heldout_runs_per_context_n_q": 30,
+    "policy_version": "policy-v1",
+    "response_slot_policy": "union_once",
+    "seed_policy": "derived from the base seed (threshold_rule.py)"
+  },
+  "workload": {
+    "calibration_eligible_rows": 677585,
+    "calibration_response_ids": 3477,
+    "calibration_tertiles": {
+      "low_upper": 10.29,
+      "middle_upper": 19.99
+    },
+    "exclusion_and_missingness_counts": {
+      "calibration_eligible_rows": 677585,
+      "calibration_missing_category": 20060,
+      "calibration_missing_shipping_state": 31705,
+      "calibration_response_ids": 3477,
+      "calibration_rows": 677585,
+      "heldout_context_high": 92781,
+      "heldout_context_low": 98851,
+      "heldout_context_middle": 96649,
+      "heldout_eligible_rows": 288281,
+      "heldout_missing_category": 8636,
+      "heldout_missing_shipping_state": 14792,
+      "heldout_response_ids": 1491,
+      "heldout_rows": 288281,
+      "slice_rows": 965866
+    },
+    "heldout_context_counts": {
+      "high": 92781,
+      "low": 98851,
+      "middle": 96649
+    },
+    "heldout_eligible_rows": 288281,
+    "heldout_response_ids": 1491
+  }
+}

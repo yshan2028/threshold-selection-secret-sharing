@@ -1,0 +1,5 @@
+data/amazon-purchases.csv
+data/*.part.*
+.git
+rerun*
+results*

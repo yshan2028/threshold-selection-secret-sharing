@@ -1,0 +1,58 @@
+{
+  "smallest_upward_p_min_shift_that_removes_a_selected_threshold": {
+    "margin": 0.0016698944208316524,
+    "cell": "n=15 q=0.60 middle",
+    "selected_threshold": 13,
+    "wilson_lower_selected": 0.9016698944208317
+  },
+  "smallest_downward_p_min_shift_that_admits_a_larger_threshold": {
+    "margin": 0.009807633331188392,
+    "cell": "n=5 q=0.60 high",
+    "selected_threshold": null,
+    "wilson_lower_next": 0.9401923666688116
+  },
+  "five_smallest_upward": [
+    {
+      "margin": 0.0016698944208316524,
+      "cell": "n=15 q=0.60 middle"
+    },
+    {
+      "margin": 0.007014564278873148,
+      "cell": "n=7 q=0.60 middle"
+    },
+    {
+      "margin": 0.007067889706025121,
+      "cell": "n=9 q=0.80 middle"
+    },
+    {
+      "margin": 0.011498220955961092,
+      "cell": "n=7 q=0.80 middle"
+    },
+    {
+      "margin": 0.01253107757359373,
+      "cell": "n=11 q=0.60 high"
+    }
+  ],
+  "five_smallest_downward": [
+    {
+      "margin": 0.009807633331188392,
+      "cell": "n=5 q=0.60 high"
+    },
+    {
+      "margin": 0.01387489491072158,
+      "cell": "n=11 q=0.80 middle"
+    },
+    {
+      "margin": 0.020096141204128948,
+      "cell": "n=5 q=0.80 high"
+    },
+    {
+      "margin": 0.03850177904403884,
+      "cell": "n=7 q=0.80 high"
+    },
+    {
+      "margin": 0.04293211029397481,
+      "cell": "n=9 q=0.80 high"
+    }
+  ]
+}

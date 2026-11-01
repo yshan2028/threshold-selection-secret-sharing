@@ -1,0 +1,12 @@
+{
+  "selected_cells": 42,
+  "rejected_cells": 3,
+  "rule_point_rate_ge_p_min": 42,
+  "rule_wilson_low_ge_p_min": 41,
+  "fixed_below_t_min_cells": {
+    "t5": 21,
+    "t_ceil06n": 15,
+    "t_ceil08n": 0
+  },
+  "numpy": "2.3.4"
+}

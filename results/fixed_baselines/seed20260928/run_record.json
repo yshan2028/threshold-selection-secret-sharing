@@ -1,0 +1,35 @@
+{
+  "base_seed": 20260928,
+  "module_sha256": "4e9a06608dd22519652e32337c12a1e8a3d3b3145200028b66070425226e67e6",
+  "script_sha256": "625f460be3288181a02b5ae7b723bde419e43d9f2e45c813bd827fda63e16d33",
+  "data_sha256": "6efb098a6e01a9acb6e215402a450f4a848ed1b102ca016f9be6c4f03c585e1e",
+  "calibration_runs": 1000,
+  "heldout_runs": 30,
+  "bootstrap_resamples": 2000,
+  "bootstrap_unit": "run_block_within_context",
+  "response_slot_policy": "union_once",
+  "comparators": {
+    "t5": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "t_ceil06n": [
+      3,
+      5,
+      6,
+      7,
+      9
+    ],
+    "t_ceil08n": [
+      4,
+      6,
+      8,
+      9,
+      12
+    ]
+  },
+  "t5_check": "passed (selector and t=5 per-trial outcomes, deltas and bootstrap intervals equal primary/summary.csv)"
+}

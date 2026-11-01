@@ -1,0 +1,3716 @@
+[
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.996,
+            "successes": 996,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9884154648645521
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.957,
+            "successes": 957,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9401923666688116
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.701,
+            "successes": 701,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.6676108779629762
+          }
+        ],
+        "context": "high",
+        "decision": "reject",
+        "minimum_threshold": 4,
+        "n": 5,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": "wilson_lower_bound_below_policy_requirement",
+        "selected_threshold": null
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.996,
+            "successes": 996,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9884154648645521
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.957,
+            "successes": 957,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9401923666688116
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.701,
+            "successes": 701,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.6676108779629762
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 5,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": null,
+        "selected_threshold": 4
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.996,
+            "successes": 996,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9884154648645521
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.957,
+            "successes": 957,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9401923666688116
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.701,
+            "successes": 701,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.6676108779629762
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 3,
+        "n": 5,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": null,
+        "selected_threshold": 4
+      }
+    },
+    "n": 5,
+    "q": 0.6,
+    "q_pct": 60
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9914888443194241
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.948,
+            "successes": 948,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.929903858795871
+          }
+        ],
+        "context": "high",
+        "decision": "select",
+        "minimum_threshold": 4,
+        "n": 5,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 4
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9914888443194241
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.948,
+            "successes": 948,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.929903858795871
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 5,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 5
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9914888443194241
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.948,
+            "successes": 948,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.929903858795871
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 3,
+        "n": 5,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 5
+      }
+    },
+    "n": 5,
+    "q": 0.8,
+    "q_pct": 80
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          }
+        ],
+        "context": "high",
+        "decision": "select",
+        "minimum_threshold": 4,
+        "n": 5,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 5
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 5,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 5
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9950012270789169
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 3,
+        "n": 5,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 5
+      }
+    },
+    "n": 5,
+    "q": 0.95,
+    "q_pct": 95
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.99,
+            "successes": 990,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9791945275138366
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.929,
+            "successes": 929,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9070145642788732
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.608,
+            "successes": 608,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.5705262976121782
+          }
+        ],
+        "context": "high",
+        "decision": "reject",
+        "minimum_threshold": 6,
+        "n": 7,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": "wilson_lower_bound_below_policy_requirement",
+        "selected_threshold": null
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.99,
+            "successes": 990,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9791945275138366
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.929,
+            "successes": 929,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9070145642788732
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.608,
+            "successes": 608,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.5705262976121782
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 7,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": null,
+        "selected_threshold": 6
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.99,
+            "successes": 990,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9791945275138366
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.929,
+            "successes": 929,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9070145642788732
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.608,
+            "successes": 608,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.5705262976121782
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 5,
+        "n": 7,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": null,
+        "selected_threshold": 6
+      }
+    },
+    "n": 7,
+    "q": 0.6,
+    "q_pct": 60
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.990754490482842
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.933,
+            "successes": 933,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9114982209559611
+          }
+        ],
+        "context": "high",
+        "decision": "select",
+        "minimum_threshold": 6,
+        "n": 7,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 6
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.990754490482842
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.933,
+            "successes": 933,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9114982209559611
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 7,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 7
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.990754490482842
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.933,
+            "successes": 933,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9114982209559611
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 5,
+        "n": 7,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 7
+      }
+    },
+    "n": 7,
+    "q": 0.8,
+    "q_pct": 80
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          }
+        ],
+        "context": "high",
+        "decision": "select",
+        "minimum_threshold": 6,
+        "n": 7,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 7
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 7,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 7
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9943015195034819
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 5,
+        "n": 7,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 7
+      }
+    },
+    "n": 7,
+    "q": 0.95,
+    "q_pct": 95
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.999,
+            "successes": 999,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9919357808237268
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.983,
+            "successes": 983,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9693954287574862
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.881,
+            "successes": 881,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.8530338266371893
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.556,
+            "successes": 556,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.5165293949661466
+          }
+        ],
+        "context": "high",
+        "decision": "reject",
+        "minimum_threshold": 8,
+        "n": 9,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": "wilson_lower_bound_below_policy_requirement",
+        "selected_threshold": null
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.999,
+            "successes": 999,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9919357808237268
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.983,
+            "successes": 983,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9693954287574862
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.881,
+            "successes": 881,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.8530338266371893
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.556,
+            "successes": 556,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.5165293949661466
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 9,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": null,
+        "selected_threshold": 8
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.999,
+            "successes": 999,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9919357808237268
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.983,
+            "successes": 983,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9693954287574862
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.881,
+            "successes": 881,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.8530338266371893
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.556,
+            "successes": 556,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.5165293949661466
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 6,
+        "n": 9,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": null,
+        "selected_threshold": 7
+      }
+    },
+    "n": 9,
+    "q": 0.6,
+    "q_pct": 60
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.997,
+            "successes": 997,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9886235475065503
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.93,
+            "successes": 930,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9070678897060251
+          }
+        ],
+        "context": "high",
+        "decision": "select",
+        "minimum_threshold": 8,
+        "n": 9,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 8
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.997,
+            "successes": 997,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9886235475065503
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.93,
+            "successes": 930,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9070678897060251
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 9,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 9
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.997,
+            "successes": 997,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9886235475065503
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.93,
+            "successes": 930,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9070678897060251
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 6,
+        "n": 9,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 9
+      }
+    },
+    "n": 9,
+    "q": 0.8,
+    "q_pct": 80
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9902319022720956
+          }
+        ],
+        "context": "high",
+        "decision": "select",
+        "minimum_threshold": 8,
+        "n": 9,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 9
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9902319022720956
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 9,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 9
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9938001453586149
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9902319022720956
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 6,
+        "n": 9,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 9
+      }
+    },
+    "n": 9,
+    "q": 0.95,
+    "q_pct": 95
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.999,
+            "successes": 999,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9915394337800183
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.997,
+            "successes": 997,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9882064833170751
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.978,
+            "successes": 978,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9625310775735937
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.846,
+            "successes": 846,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.8143268693589916
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.455,
+            "successes": 455,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.4148672555310702
+          }
+        ],
+        "context": "high",
+        "decision": "select",
+        "minimum_threshold": 9,
+        "n": 11,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": null,
+        "selected_threshold": 9
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.999,
+            "successes": 999,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9915394337800183
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.997,
+            "successes": 997,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9882064833170751
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.978,
+            "successes": 978,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9625310775735937
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.846,
+            "successes": 846,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.8143268693589916
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.455,
+            "successes": 455,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.4148672555310702
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 11,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": null,
+        "selected_threshold": 10
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.999,
+            "successes": 999,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9915394337800183
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.997,
+            "successes": 997,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9882064833170751
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.978,
+            "successes": 978,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9625310775735937
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.846,
+            "successes": 846,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.8143268693589916
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.455,
+            "successes": 455,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.4148672555310702
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 7,
+        "n": 11,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": null,
+        "selected_threshold": 9
+      }
+    },
+    "n": 11,
+    "q": 0.6,
+    "q_pct": 60
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9898257581280641
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.912,
+            "successes": 912,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.8861251050892784
+          }
+        ],
+        "context": "high",
+        "decision": "select",
+        "minimum_threshold": 9,
+        "n": 11,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 10
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9898257581280641
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.912,
+            "successes": 912,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.8861251050892784
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 11,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 11
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9898257581280641
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.912,
+            "successes": 912,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.8861251050892784
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 7,
+        "n": 11,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 10
+      }
+    },
+    "n": 11,
+    "q": 0.8,
+    "q_pct": 80
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.9898257581280641
+          }
+        ],
+        "context": "high",
+        "decision": "select",
+        "minimum_threshold": 9,
+        "n": 11,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 11
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.9898257581280641
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 11,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 11
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9934088350965931
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.9898257581280641
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 7,
+        "n": 11,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 11
+      }
+    },
+    "n": 11,
+    "q": 0.95,
+    "q_pct": 95
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.999,
+            "successes": 999,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9909392466874665
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.9892121670183034
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.99,
+            "successes": 990,
+            "threshold": 12,
+            "trials": 1000,
+            "wilson_lower": 0.9773404391190557
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.927,
+            "successes": 927,
+            "threshold": 13,
+            "trials": 1000,
+            "wilson_lower": 0.9016698944208317
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.749,
+            "successes": 749,
+            "threshold": 14,
+            "trials": 1000,
+            "wilson_lower": 0.7104154115523237
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.384,
+            "successes": 384,
+            "threshold": 15,
+            "trials": 1000,
+            "wilson_lower": 0.3436000487541184
+          }
+        ],
+        "context": "high",
+        "decision": "select",
+        "minimum_threshold": 12,
+        "n": 15,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": null,
+        "selected_threshold": 12
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.999,
+            "successes": 999,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9909392466874665
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.9892121670183034
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.99,
+            "successes": 990,
+            "threshold": 12,
+            "trials": 1000,
+            "wilson_lower": 0.9773404391190557
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.927,
+            "successes": 927,
+            "threshold": 13,
+            "trials": 1000,
+            "wilson_lower": 0.9016698944208317
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.749,
+            "successes": 749,
+            "threshold": 14,
+            "trials": 1000,
+            "wilson_lower": 0.7104154115523237
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.384,
+            "successes": 384,
+            "threshold": 15,
+            "trials": 1000,
+            "wilson_lower": 0.3436000487541184
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 15,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": null,
+        "selected_threshold": 13
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.999,
+            "successes": 999,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9909392466874665
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.998,
+            "successes": 998,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.9892121670183034
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.99,
+            "successes": 990,
+            "threshold": 12,
+            "trials": 1000,
+            "wilson_lower": 0.9773404391190557
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.927,
+            "successes": 927,
+            "threshold": 13,
+            "trials": 1000,
+            "wilson_lower": 0.9016698944208317
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.749,
+            "successes": 749,
+            "threshold": 14,
+            "trials": 1000,
+            "wilson_lower": 0.7104154115523237
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.384,
+            "successes": 384,
+            "threshold": 15,
+            "trials": 1000,
+            "wilson_lower": 0.3436000487541184
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 9,
+        "n": 15,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.6,
+        "rejection_reason": null,
+        "selected_threshold": 13
+      }
+    },
+    "n": 15,
+    "q": 0.6,
+    "q_pct": 60
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 12,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 13,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.995,
+            "successes": 995,
+            "threshold": 14,
+            "trials": 1000,
+            "wilson_lower": 0.984487138478038
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.881,
+            "successes": 881,
+            "threshold": 15,
+            "trials": 1000,
+            "wilson_lower": 0.8506813053370528
+          }
+        ],
+        "context": "high",
+        "decision": "select",
+        "minimum_threshold": 12,
+        "n": 15,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 14
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 12,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 13,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.995,
+            "successes": 995,
+            "threshold": 14,
+            "trials": 1000,
+            "wilson_lower": 0.984487138478038
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.881,
+            "successes": 881,
+            "threshold": 15,
+            "trials": 1000,
+            "wilson_lower": 0.8506813053370528
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 15,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 15
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 12,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 13,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.995,
+            "successes": 995,
+            "threshold": 14,
+            "trials": 1000,
+            "wilson_lower": 0.984487138478038
+          },
+          {
+            "accepted": false,
+            "point_estimate": 0.881,
+            "successes": 881,
+            "threshold": 15,
+            "trials": 1000,
+            "wilson_lower": 0.8506813053370528
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 9,
+        "n": 15,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.8,
+        "rejection_reason": null,
+        "selected_threshold": 14
+      }
+    },
+    "n": 15,
+    "q": 0.8,
+    "q_pct": 80
+  },
+  {
+    "contexts": {
+      "high": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 12,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 13,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 14,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.996,
+            "successes": 996,
+            "threshold": 15,
+            "trials": 1000,
+            "wilson_lower": 0.9860080832682377
+          }
+        ],
+        "context": "high",
+        "decision": "select",
+        "minimum_threshold": 12,
+        "n": 15,
+        "p_min": 0.95,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 15
+      },
+      "low": {
+        "candidate_evaluations": [
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 12,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 13,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 14,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.996,
+            "successes": 996,
+            "threshold": 15,
+            "trials": 1000,
+            "wilson_lower": 0.9860080832682377
+          }
+        ],
+        "context": "low",
+        "decision": "select",
+        "minimum_threshold": 2,
+        "n": 15,
+        "p_min": 0.8,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 15
+      },
+      "middle": {
+        "candidate_evaluations": [
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 2,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 3,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 4,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 5,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 6,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 7,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": false,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 8,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 9,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 10,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 11,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 12,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 13,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 1.0,
+            "successes": 1000,
+            "threshold": 14,
+            "trials": 1000,
+            "wilson_lower": 0.9928153041432901
+          },
+          {
+            "accepted": true,
+            "point_estimate": 0.996,
+            "successes": 996,
+            "threshold": 15,
+            "trials": 1000,
+            "wilson_lower": 0.9860080832682377
+          }
+        ],
+        "context": "middle",
+        "decision": "select",
+        "minimum_threshold": 9,
+        "n": 15,
+        "p_min": 0.9,
+        "policy_version": "policy-v1",
+        "q": 0.95,
+        "rejection_reason": null,
+        "selected_threshold": 15
+      }
+    },
+    "n": 15,
+    "q": 0.95,
+    "q_pct": 95
+  }
+]

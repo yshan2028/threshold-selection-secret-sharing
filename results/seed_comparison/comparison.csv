@@ -1,0 +1,16 @@
+n,q_pct,primary_selected_contexts,second_selected_contexts,selected_contexts_changed,primary_decision_coverage,second_decision_coverage,decision_coverage_difference,primary_delta_percentage_points,second_delta_percentage_points,delta_difference_percentage_points,primary_ci_low_percentage_points,primary_ci_high_percentage_points,second_ci_low_percentage_points,second_ci_high_percentage_points,intervals_overlap,primary_direction,second_direction,direction_consistent,primary_common_trials,second_common_trials
+5,60,low|middle,low|middle|high,True,0.6781577696761146,1.0,0.32184223032388537,26.66666666666667,26.66666666666667,0.0,16.666666666666664,38.33333333333333,17.777777777777793,36.66666666666667,True,positive,positive,True,60,90
+5,80,low|middle|high,low|middle|high,False,1.0,1.0,0.0,1.1111111111111072,1.1111111111111072,0.0,0.0,3.3333333333333437,0.0,3.3333333333333437,True,positive,positive,True,90,90
+5,95,low|middle|high,low|middle|high,False,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,zero,zero,True,90,90
+7,60,low|middle,low|middle,False,0.6781577696761146,0.6781577696761146,0.0,-1.6666666666666718,-1.6666666666666718,0.0,-5.000000000000004,0.0,-5.000000000000004,0.0,True,negative,negative,True,60,60
+7,80,low|middle|high,low|middle|high,False,1.0,1.0,0.0,-4.444444444444439,-3.3333333333333326,1.1111111111111067,-8.888888888888891,-1.1111111111111072,-7.777777777777784,0.0,True,negative,negative,True,90,90
+7,95,low|middle|high,low|middle|high,False,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,zero,zero,True,90,90
+9,60,low|middle,low|middle,False,0.6781577696761146,0.6781577696761146,0.0,-5.000000000000004,-6.666666666666665,-1.6666666666666607,-11.66666666666667,0.0,-13.33333333333333,-1.6666666666666607,True,negative,negative,True,60,60
+9,80,low|middle|high,low|middle|high,False,1.0,1.0,0.0,-7.777777777777772,-2.2222222222222254,5.5555555555555465,-13.33333333333333,-3.3333333333333326,-5.5555555555555465,0.0,True,negative,negative,True,90,90
+9,95,low|middle|high,low|middle|high,False,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,zero,zero,True,90,90
+11,60,low|middle|high,low|middle|high,False,1.0,1.0,0.0,-6.666666666666665,-8.888888888888891,-2.222222222222226,-11.111111111111116,-2.2222222222222143,-15.555555555555555,-3.3333333333333326,True,negative,negative,True,90,90
+11,80,low|middle|high,low|middle|high,False,1.0,1.0,0.0,-2.2222222222222254,-4.444444444444439,-2.222222222222214,-5.5555555555555465,0.0,-8.888888888888891,-1.1111111111111072,True,negative,negative,True,90,90
+11,95,low|middle|high,low|middle|high,False,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,zero,zero,True,90,90
+15,60,low|middle|high,low|middle|high,False,1.0,1.0,0.0,-3.3333333333333326,-2.2222222222222254,1.1111111111111072,-7.777777777777784,0.0,-5.5555555555555465,0.0,True,negative,negative,True,90,90
+15,80,low|middle|high,low|middle|high,False,1.0,1.0,0.0,-3.3333333333333326,-2.2222222222222254,1.1111111111111072,-7.777777777777784,0.0,-5.5555555555555465,0.0,True,negative,negative,True,90,90
+15,95,low|middle|high,low|middle|high,False,1.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,True,zero,zero,True,90,90

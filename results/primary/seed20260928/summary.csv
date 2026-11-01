@@ -1,0 +1,16 @@
+n,q,q_pct,heldout_runs_per_context,heldout_contexts,selected_contexts,rejected_contexts,decision_coverage,decision_rejection,conditioned_successes,conditioned_trials,conditioned_completion,fixed_successes,fixed_trials,fixed_completion,common_conditioned_successes,common_fixed_successes,common_trials,common_conditioned_completion,common_fixed_completion,delta_percentage_points,bootstrap_ci_low_percentage_points,bootstrap_ci_high_percentage_points,bootstrap_resamples,response_slot_policy,bootstrap_unit
+5,0.6,60,30,3,low|middle,high,0.6781577696761146,0.32184223032388537,58,60,0.9666666666666667,64,90,0.7111111111111111,58,42,60,0.9666666666666667,0.7,26.66666666666667,16.666666666666664,38.33333333333333,2000,union_once,run_block_within_context
+5,0.8,80,30,3,low|middle|high,,1.0,0.0,88,90,0.9777777777777777,87,90,0.9666666666666667,88,87,90,0.9777777777777777,0.9666666666666667,1.1111111111111072,0.0,3.3333333333333437,2000,union_once,run_block_within_context
+5,0.95,95,30,3,low|middle|high,,1.0,0.0,90,90,1.0,90,90,1.0,90,90,90,1.0,1.0,0.0,0.0,0.0,2000,union_once,run_block_within_context
+7,0.6,60,30,3,low|middle,high,0.6781577696761146,0.32184223032388537,59,60,0.9833333333333333,90,90,1.0,59,60,60,0.9833333333333333,1.0,-1.6666666666666718,-5.000000000000004,0.0,2000,union_once,run_block_within_context
+7,0.8,80,30,3,low|middle|high,,1.0,0.0,86,90,0.9555555555555556,90,90,1.0,86,90,90,0.9555555555555556,1.0,-4.444444444444439,-8.888888888888891,-1.1111111111111072,2000,union_once,run_block_within_context
+7,0.95,95,30,3,low|middle|high,,1.0,0.0,90,90,1.0,90,90,1.0,90,90,90,1.0,1.0,0.0,0.0,0.0,2000,union_once,run_block_within_context
+9,0.6,60,30,3,low|middle,high,0.6781577696761146,0.32184223032388537,57,60,0.95,90,90,1.0,57,60,60,0.95,1.0,-5.000000000000004,-11.66666666666667,0.0,2000,union_once,run_block_within_context
+9,0.8,80,30,3,low|middle|high,,1.0,0.0,83,90,0.9222222222222223,90,90,1.0,83,90,90,0.9222222222222223,1.0,-7.777777777777772,-13.33333333333333,-3.3333333333333326,2000,union_once,run_block_within_context
+9,0.95,95,30,3,low|middle|high,,1.0,0.0,90,90,1.0,90,90,1.0,90,90,90,1.0,1.0,0.0,0.0,0.0,2000,union_once,run_block_within_context
+11,0.6,60,30,3,low|middle|high,,1.0,0.0,84,90,0.9333333333333333,90,90,1.0,84,90,90,0.9333333333333333,1.0,-6.666666666666665,-11.111111111111116,-2.2222222222222143,2000,union_once,run_block_within_context
+11,0.8,80,30,3,low|middle|high,,1.0,0.0,88,90,0.9777777777777777,90,90,1.0,88,90,90,0.9777777777777777,1.0,-2.2222222222222254,-5.5555555555555465,0.0,2000,union_once,run_block_within_context
+11,0.95,95,30,3,low|middle|high,,1.0,0.0,90,90,1.0,90,90,1.0,90,90,90,1.0,1.0,0.0,0.0,0.0,2000,union_once,run_block_within_context
+15,0.6,60,30,3,low|middle|high,,1.0,0.0,87,90,0.9666666666666667,90,90,1.0,87,90,90,0.9666666666666667,1.0,-3.3333333333333326,-7.777777777777784,0.0,2000,union_once,run_block_within_context
+15,0.8,80,30,3,low|middle|high,,1.0,0.0,87,90,0.9666666666666667,90,90,1.0,87,90,90,0.9666666666666667,1.0,-3.3333333333333326,-7.777777777777784,0.0,2000,union_once,run_block_within_context
+15,0.95,95,30,3,low|middle|high,,1.0,0.0,90,90,1.0,90,90,1.0,90,90,90,1.0,1.0,0.0,0.0,0.0,2000,union_once,run_block_within_context

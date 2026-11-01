@@ -1,0 +1,17 @@
+Python 3.12.15 SciPy 1.18.1 statsmodels 0.15.0
+max |Wilson ours - statsmodels| 1.1102230246251565e-16
+decisions equal to oracle 42 /45
+Clopper-Pearson changes []
+exact P inside held-out 95% Wilson 40 / 42 [(5, 0.6, 'middle', 4, 0.964, 0.9681, 0.9862), (7, 0.8, 'low', 7, 0.9453, 0.9114, 0.9433)]
+q-margin min 5 [(0.0229, 11, 0.6, 'low', 10), (0.0233, 15, 0.6, 'middle', 13), (0.0266, 9, 0.8, 'middle', 9), (0.0288, 7, 0.6, 'middle', 6), (0.0288, 11, 0.6, 'high', 9)]
+median margin 0.1194
+count margin<0.02 0 <0.05 7
+rho 0.01 selected missing p_min 0 []
+rho 0.05 selected missing p_min 2 [(11, 60, 'high', 9, 0.938), (15, 60, 'middle', 13, 0.888)]
+rho 0.1 selected missing p_min 4 [(7, 60, 'middle', 6, 0.897), (11, 60, 'high', 9, 0.919), (15, 60, 'high', 12, 0.93), (15, 60, 'middle', 13, 0.871)]
+fractions (0.5, 0.7) rejected 1 exact violations 0 equal oracle 42 changed vs primary 2
+fractions (0.6, 0.8) rejected 3 exact violations 0 equal oracle 42 changed vs primary 0
+fractions (0.7, 0.9) rejected 8 exact violations 0 equal oracle 43 changed vs primary 5
+t5 ok 21 miss tmin 21 miss pmin 3
+c06 ok 30 miss tmin 15 miss pmin 0
+c08 ok 42 miss tmin 0 miss pmin 3
