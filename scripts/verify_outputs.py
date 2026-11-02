@@ -6,8 +6,9 @@ Standard library only. Checks, for both main seeds:
   Newcombe paired intervals (Tables 2 and 4) from the 45,000 held-out trials;
 - the exact oracle and exact probabilities in the sensitivity rows (Table S1);
 - that each run_record.json names the SHA-256 of the current scripts.
-It also recomputes Table 3 (exact_check.txt) and, if the folder exists, the
-twelve-seed summary. Prints PASS and exits 0 only if every check holds.
+It also recomputes Table 3 (exact_check.txt) and, if the folders exist, the
+twelve-seed summary and the context-free comparison (coverage, threshold gain
+and matched completion). Prints PASS and exits 0 only if every check holds.
 """
 
 from __future__ import annotations
@@ -29,6 +30,10 @@ SCRIPTS = {
     "fixed_baselines": "fixed_baselines.py",
     "heldout": "heldout_trials.py",
     "sensitivity": "sensitivity.py",
+}
+SUPPLEMENTARY = {
+    "operating_characteristics": "operating_characteristics.py",
+    "context_free": "context_free_baseline.py",
 }
 # Newcombe (1998), Table III: (a, b, c, d, lower, upper), method 10, rounded.
 NEWCOMBE_EXAMPLES = [
@@ -164,6 +169,83 @@ def check_provenance(results: Path):
                 and shas["script_sha256"] == script_sha,
                 f"{record_path}: produced by a different version of the scripts",
             )
+    for folder, script in SUPPLEMENTARY.items():
+        record_path = results / folder / "run_record.json"
+        if not record_path.exists():
+            continue
+        record = json.loads(record_path.read_text())
+        check(
+            record["module_sha256"] == module_sha
+            and record["script_sha256"]
+            == tr.sha256_file(Path(__file__).with_name(script)),
+            f"{record_path}: produced by a different version of the scripts",
+        )
+
+
+def check_context_free(results: Path, seeds_dir: Path) -> tuple[int, int]:
+    """Recompute coverage, threshold gain and matched completion of CF-high."""
+    folder = results / "context_free"
+    weights = json.loads(
+        (results / "heldout" / "seed20260928" / "run_record.json").read_text()
+    )["heldout_context_counts"]
+    total = sum(weights.values())
+    seeds = 0
+    for row in tr.read_csv(folder / "by_seed.csv"):
+        if row["role"] == "further":
+            path = seeds_dir / f"seed{row['seed']}" / "decisions.csv"
+        else:
+            path = results / "heldout" / f"seed{row['seed']}" / "decisions.csv"
+        if not path.exists():
+            continue
+        chosen = defaultdict(dict)
+        for r in tr.read_csv(path):
+            t = r["selected_threshold"]
+            chosen[(r["n"], r["q_pct"])][r["context"]] = int(t) if t else None
+        rule_cov = cf_cov = 0.0
+        gains = {"low": [], "middle": []}
+        for d in chosen.values():
+            rule_cov += sum(w for c, w in weights.items() if d[c] is not None) / total
+            cf_cov += d["high"] is not None
+            for c in gains:
+                if d["high"] is not None:
+                    check(d[c] >= d["high"], f"seed {row['seed']}: dt < 0")
+                    gains[c].append(d[c] - d["high"])
+        where = f"context_free seed {row['seed']}"
+        close(rule_cov / len(chosen), row["rule_coverage"], f"{where}: coverage")
+        close(cf_cov / len(chosen), row["cf_high_coverage"], f"{where}: CF coverage")
+        check(
+            int(row["conditions_cf_feasible"]) == len(gains["low"]),
+            f"{where}: feasible conditions",
+        )
+        for c, values in gains.items():
+            if not values:
+                check(row[f"mean_dt_{c}"] == "", f"{where}: dt")
+                continue
+            close(sum(values) / len(values), row[f"mean_dt_{c}"], f"{where}: dt")
+            check(
+                int(row[f"conditions_dt_pos_{c}"]) == sum(v > 0 for v in values),
+                f"{where}: conditions with dt > 0",
+            )
+        seeds += 1
+    counts = {}
+    rows = tr.read_csv(folder / "matched_completion.csv")
+    for seed in {r["seed"] for r in rows}:
+        for r in tr.read_csv(results / "heldout" / f"seed{seed}" / "trials.csv"):
+            key = (seed, r["n"], r["q_pct"], r["context"])
+            counts.setdefault(key, []).append(int(r["response_count"]))
+    for r in rows:
+        values = counts[(r["seed"], r["n"], r["q_pct"], r["context"])]
+        rule_s = sum(v >= int(r["rule_t"]) for v in values)
+        cf_s = sum(v >= int(r["cf_t"]) for v in values)
+        where = f"context_free matched {r['seed']} n={r['n']} q={r['q_pct']}"
+        check(
+            rule_s == int(r["rule_successes"]) and cf_s == int(r["cf_successes"]),
+            f"{where}: completion counts",
+        )
+        lo, hi = tr.newcombe_paired(rule_s, 0, cf_s - rule_s, len(values) - cf_s)
+        close(100 * lo, r["newcombe_low_pp"], f"{where}: Newcombe low")
+        close(100 * hi, r["newcombe_high_pp"], f"{where}: Newcombe high")
+    return seeds, len(rows)
 
 
 def check_exact(results: Path):
@@ -227,6 +309,13 @@ def main() -> int:
             total = check_seeds(results, args.seeds_dir)
             report["twelve_seeds_selected"] = total
             print(f"twelve-seed summary recomputed ({total} selected thresholds)")
+        if (results / "context_free" / "by_seed.csv").exists():
+            seeds, rows = check_context_free(results, args.seeds_dir)
+            report["context_free"] = {"seeds": seeds, "matched_cells": rows}
+            print(
+                f"context-free comparison recomputed ({seeds} seeds, "
+                f"{rows} matched cells)"
+            )
     except CheckError as error:
         print(f"FAIL: {error}")
         return 1

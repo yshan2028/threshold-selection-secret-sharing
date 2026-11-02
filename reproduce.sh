@@ -67,6 +67,12 @@ RUN scripts/make_tables.py --results-dir "$OUT"
 printf '{"run_date": "%s", "mode": "%s"}\n' "$(date -u +%Y-%m-%d)" "$MODE" > "$OUT/run_info.json"
 mark figures-and-tables
 
+# Supplementary analyses (no new data): docs/preregistered_expectations.md.
+RUN scripts/operating_characteristics.py --results-dir "$OUT" \
+  --output-dir "$OUT/operating_characteristics"
+RUN scripts/context_free_baseline.py --results-dir "$OUT" --output-dir "$OUT/context_free"
+mark supplementary
+
 RUN scripts/verify_outputs.py --results-dir "$OUT" \
   --receipt "$CHK/verification_receipt.json" > "$CHK/verify.txt" \
   || { cat "$CHK/verify.txt"; exit 1; }

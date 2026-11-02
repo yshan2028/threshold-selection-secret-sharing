@@ -1,0 +1,32 @@
+{
+  "calibration_runs": 1000,
+  "family_alpha": 0.05,
+  "module_sha256": "4e9a06608dd22519652e32337c12a1e8a3d3b3145200028b66070425226e67e6",
+  "monte_carlo_draws_per_condition": 20000,
+  "monte_carlo_seed_sequence": "[20261028, 1, n, q_pct, 0]",
+  "numpy_bit_generator": "PCG64",
+  "preregistration_sha256": "4a159c16b0b7235f7f221feb76f6e0642a70a00df3a92df57abf8db4a5b4c70f",
+  "script_sha256": "d7a7e22f588c32cecd57fde9f33cd90984dcdd9a33d0435a8430a732ff1204d5",
+  "seeds_compared": [
+    "20260928",
+    "30000000",
+    "40000000",
+    "50000000",
+    "60000000",
+    "70000000",
+    "80000000",
+    "90000000",
+    "100000000",
+    "110000000",
+    "120000000",
+    "130000000",
+    "140000000"
+  ],
+  "variants": [
+    "plugin",
+    "wilson_split",
+    "wilson_unsplit",
+    "cp_split",
+    "cp_unsplit"
+  ]
+}

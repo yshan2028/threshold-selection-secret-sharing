@@ -8,4 +8,7 @@ line-length = 88
 select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["threshold_rule", "exact_check", "summarize_seeds", "compare_outputs"]
+known-first-party = [
+    "threshold_rule", "exact_check", "summarize_seeds", "compare_outputs",
+    "operating_characteristics", "context_free_baseline",
+]

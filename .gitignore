@@ -3,6 +3,7 @@ data/*.part.*
 rerun/
 rerun_checks/
 rerun_seeds/
+figures_tnr/
 .venv/
 __pycache__/
 *.pyc

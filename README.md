@@ -30,6 +30,7 @@ python3 scripts/verify_outputs.py       # recompute key numbers from results/, e
 it recomputes the Table 2 counts and Wilson intervals and the per-cell
 Newcombe intervals (45,000 held-out trials per seed), Table 3, the exact
 checks behind Table S1 and the twelve-seed summary.
+It also recomputes the context-free comparison in `results/context_free/`.
 
 ## Paper item → output file
 
@@ -45,6 +46,16 @@ checks behind Table S1 and the twelve-seed summary.
 | Table S1, Figure S1 | `results/sensitivity/seed20260928/`, `results/figures/figS1_sensitivity.*` |
 | Table S2 (parameters) | constants at the top of `scripts/threshold_rule.py` |
 | All tables above in one readable file | `results/tables.md` |
+| Supplementary: exact operating characteristics under repeated calibration; context-free baseline | `results/operating_characteristics/`, `results/context_free/` (`summary.md`; criteria fixed in advance in `docs/preregistered_expectations.md`) |
+
+Rerun figures use STIXGeneral (shipped with Matplotlib); the paper prints the
+same data in Times New Roman. To draw that font (needs Matplotlib and a folder
+with `Times New Roman*.ttf`, e.g. `/System/Library/Fonts/Supplemental` on macOS):
+
+```sh
+FIG_FONT="Times New Roman" FONT_DIR=<folder> python3 scripts/figures.py --output-dir figures_tnr \
+  --heldout-dir results/heldout/seed20260928 --sensitivity-dir results/sensitivity/seed20260928
+```
 
 ## Layout
 
@@ -54,7 +65,7 @@ scripts/         threshold_rule.py (shared code) and one script per step
 tests/           unit and known-answer tests
 results/         retained outputs for the two main seeds
 results_seeds/   retained outputs for the twelve further seeds
-docs/            reproduction.md: comparison rules, timing, fonts, network
+docs/            reproduction.md (comparison, timing, fonts, network); preregistered_expectations.md
 reproduce.sh     rerun everything and compare with results/
 reproduce_seeds.sh   optional: rerun the twelve further seeds (about 20 min)
 Dockerfile, requirements-lock.txt   pinned environment
@@ -64,6 +75,7 @@ The steps in `reproduce.sh`, per seed: `primary_run.py` (calibration and 30
 held-out blocks) → `fixed_baselines.py` → `heldout_trials.py` (1,000 blocks)
 → `heldout_tables.py` → `sensitivity.py`; then `figures.py`, `exact_check.py`,
 `independent_checks.py`, `compare_seeds.py` and `make_tables.py`.
+Last, `operating_characteristics.py` and `context_free_baseline.py` (about 5 s).
 
 ## Requirements
 

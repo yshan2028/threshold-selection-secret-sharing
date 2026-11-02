@@ -27,7 +27,7 @@ python3 scripts/verify_outputs.py       # 从 results/ 重算关键数字，最�
 
 `verify_outputs.py` 只用标准库。它从保留文件重算表 2 的完成次数和 Wilson 区间、
 逐格 Newcombe 区间（每个种子 45,000 次留出试验）、表 3、表 S1 背后的精确检查，
-以及 12 个种子的汇总。
+以及 12 个种子的汇总；另外重算 `results/context_free/` 中的上下文无关对照。
 
 ## 论文条目 → 输出文件
 
@@ -43,6 +43,16 @@ python3 scripts/verify_outputs.py       # 从 results/ 重算关键数字，最�
 | 表 S1、图 S1 | `results/sensitivity/seed20260928/`、`results/figures/figS1_sensitivity.*` |
 | 表 S2（参数） | `scripts/threshold_rule.py` 顶部的常量 |
 | 以上表格的可读汇总 | `results/tables.md` |
+| 补充：重复校准下的精确运行特性；同样校准的上下文无关对照 | `results/operating_characteristics/`、`results/context_free/`（`summary.md`；判定标准事先写在 `docs/preregistered_expectations.md`） |
+
+重跑的图使用 Matplotlib 自带的 STIXGeneral；论文印刷版用 Times New Roman，数据相同。
+要画出与论文相同字体的图（需要 Matplotlib 和含 `Times New Roman*.ttf` 的文件夹，
+例如 macOS 的 `/System/Library/Fonts/Supplemental`）：
+
+```sh
+FIG_FONT="Times New Roman" FONT_DIR=<folder> python3 scripts/figures.py --output-dir figures_tnr \
+  --heldout-dir results/heldout/seed20260928 --sensitivity-dir results/sensitivity/seed20260928
+```
 
 ## 目录结构
 
@@ -52,7 +62,8 @@ scripts/         threshold_rule.py（共享代码）和每个步骤一个脚本
 tests/           单元测试和已知答案测试
 results/         两个主种子的保留输出
 results_seeds/   另外 12 个种子的保留输出
-docs/            reproduction.md：比对规则、耗时、字体、网络问题
+docs/            reproduction.md：比对规则、耗时、字体、网络问题；
+                 preregistered_expectations.md：补充分析的事先判定标准
 reproduce.sh     重跑全部并与 results/ 比对
 reproduce_seeds.sh   可选：重跑另外 12 个种子（约 20 分钟）
 Dockerfile, requirements-lock.txt   固定版本环境
@@ -61,7 +72,8 @@ Dockerfile, requirements-lock.txt   固定版本环境
 `reproduce.sh` 对每个种子依次运行：`primary_run.py`（校准和 30 个留出区块）→
 `fixed_baselines.py` → `heldout_trials.py`（1,000 个区块）→ `heldout_tables.py`
 → `sensitivity.py`；随后运行 `figures.py`、`exact_check.py`、
-`independent_checks.py`、`compare_seeds.py` 和 `make_tables.py`。
+`independent_checks.py`、`compare_seeds.py` 和 `make_tables.py`；
+最后运行 `operating_characteristics.py` 和 `context_free_baseline.py`（约 5 秒）。
 
 ## 运行要求
 

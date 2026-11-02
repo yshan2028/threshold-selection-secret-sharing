@@ -68,6 +68,7 @@ Measured with Docker 29.9.2 on a 12-core arm64 machine (16 GB):
 | unit tests | 2 |
 | seed 20260928 / seed 20261010 | 91 / 81 |
 | figures and tables | 7 |
+| supplementary analyses (`operating_characteristics.py`, `context_free_baseline.py`) | 5 |
 | verification and comparison | 2 |
 
 Total about 3 minutes once the image is built. `reproduce_seeds.sh` takes
@@ -83,6 +84,24 @@ from the same data with
 ```sh
 FIG_FONT="Times New Roman" FONT_DIR=<folder with the .ttf files> python3 scripts/figures.py ...
 ```
+
+with the same arguments as in `reproduce.sh` (see `README.md`). `FONT_DIR`
+must contain files named `Times New Roman*.ttf`; the script stops with an
+error if the font is not found, so a figure is never drawn in a fallback font.
+
+## Supplementary analyses
+
+`operating_characteristics.py` computes the exact distribution of each
+decision over repeated calibration with the standard library; its
+Clopper-Pearson bounds use SciPy and its Monte Carlo cross-check uses NumPy's
+default generator (PCG64) with the seed sequence recorded in
+`run_record.json`. A native run with NumPy 1.26.4 and SciPy 1.15.1 on macOS
+matched the image's output within the comparison tolerances.
+`context_free_baseline.py` uses the standard library only; it re-derives the
+calibration counts from the same seeded streams and stops if the re-derived
+decisions differ from the stored ones. Both scripts write `criteria.json`,
+which states for each criterion in `docs/preregistered_expectations.md`
+whether it held.
 
 ## Network problems
 

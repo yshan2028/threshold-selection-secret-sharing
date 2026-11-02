@@ -1,0 +1,69 @@
+{
+  "OC1": {
+    "cells": [
+      [
+        5,
+        60,
+        "high"
+      ],
+      [
+        11,
+        80,
+        "middle"
+      ],
+      [
+        15,
+        60,
+        "middle"
+      ]
+    ],
+    "limit": 4.0,
+    "max_abs_z_all_cells_all_variants": 2.832356548820437,
+    "max_abs_z_per_cell": [
+      0.8613356921968165,
+      0.3386189259545573,
+      1.6513777937618836
+    ],
+    "outcomes_with_infinite_z": 0,
+    "pass": true
+  },
+  "OC2": {
+    "pass": true,
+    "rejected": {
+      "expected": 2.8580661108605523,
+      "observed_mean": 3.1538461538461537,
+      "sd_per_seed": 0.664518351313161,
+      "within_two_sd": true,
+      "z_of_mean": 1.6048467422097625
+    },
+    "seeds": 13,
+    "unnecessary_or_below_best": {
+      "expected": 3.1230219305372287,
+      "observed_mean": 3.4615384615384617,
+      "sd_per_seed": 1.1544050513364568,
+      "within_two_sd": true,
+      "z_of_mean": 1.0572880885302096
+    }
+  },
+  "OC3": {
+    "limit": 0.05,
+    "max_cell_p_unsafe": 0.0008459574384644645,
+    "pass": true
+  },
+  "OC4": {
+    "limit": 0.05,
+    "max_cell": 0.017613704910121847,
+    "mean_optimism": 0.00036247751160547797,
+    "p_lower_above_true_by_group": {
+      "high": 0.0017049385563206272,
+      "low": 0.0035666666666666668,
+      "middle": 0.0030366666666666667
+    },
+    "pass": true
+  },
+  "stored_decisions_with_positive_probability": {
+    "decisions": 630,
+    "pass": true,
+    "seeds": 14
+  }
+}
