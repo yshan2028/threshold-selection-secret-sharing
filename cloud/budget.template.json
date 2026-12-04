@@ -1,0 +1,16 @@
+{
+  "status": "NOT_QUOTED_NOT_APPROVED",
+  "provider": null,
+  "region": null,
+  "currency": "USD",
+  "instance_count": 6,
+  "hours": 48,
+  "compute_per_instance_hour": null,
+  "disk_total_per_hour": null,
+  "ipv4_total_per_hour": null,
+  "egress_and_other_fixed": null,
+  "reserve_fraction": 0.2,
+  "approved_cap": null,
+  "official_quote_url": null,
+  "quote_date": null
+}

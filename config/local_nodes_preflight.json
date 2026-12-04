@@ -1,0 +1,20 @@
+{
+  "schema": "paper2-local-nodes/1",
+  "evidence_level": "local-preflight-only",
+  "seed": 20261116,
+  "committees": [5, 9],
+  "cycles": 2,
+  "calibration_requests": 128,
+  "heldout_requests": 24,
+  "deadline_ms": 80,
+  "hard_timeout_seconds": 600,
+  "scenarios": [
+    "healthy",
+    "omission",
+    "slow",
+    "burst",
+    "invalid_share",
+    "duplicate_identity",
+    "process_restart"
+  ]
+}

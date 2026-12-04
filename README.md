@@ -1,4 +1,4 @@
-# Per-transaction threshold selection with explicit rejection for secret sharing: a matched simulation study against fixed thresholds
+# Availability-constrained threshold selection for secret sharing
 
 This repository contains the code, the run records and the outputs behind
 every table, figure and robustness result in the paper. One command reruns
@@ -31,6 +31,74 @@ it recomputes the Table 2 counts and Wilson intervals and the per-cell
 Newcombe intervals (45,000 held-out trials per seed), Table 3, the exact
 checks behind Table S1 and the twelve-seed summary.
 It also recomputes the context-free comparison in `results/context_free/`.
+
+## Supplementary analyses (`supplementary/`)
+
+Scripts and outputs behind the tie-breaking comparison (Table 4), the
+serial-correlation study (Table 9), the within-request correlation results
+(Fig. 6) and the runtime figures in the Discussion. They read the retained
+files in `results/` and reuse `scripts/`; no dataset download is needed.
+
+| Paper item | Script | Output |
+|---|---|---|
+| Table 4, collusion probabilities | `p1_variants.py` | `p1_results.json` |
+| Fig. 6 and its text (exact) | `e2a_exact.py` | `e2a_exact_results.json` |
+| Fig. 6 Monte Carlo check, Table 9 | `run_e2ab.py` (NumPy) | `e2ab_results.json`, `run_e2ab.log` |
+| Runtime per decision, sharing, reconstruction | `run_timing.py OUT.json` | `timing_results.json` |
+
+The recorded runs used Python 3.12 on arm64 (NumPy 1.26.4 for `run_e2ab.py`),
+outside the Docker image. Rerunning `p1_variants.py`, `e2a_exact.py` and
+`run_e2ab.py` reproduces the stored outputs exactly
+(`e2ab_results_rerun_2026-12-03.json`, Python 3.12.9, NumPy 1.26.4). Timings
+depend on the machine and are not expected to match.
+
+```sh
+cd supplementary
+python3 p1_variants.py
+python3 e2a_exact.py
+python3 run_e2ab.py          # needs numpy
+python3 run_timing.py timing.json
+```
+
+## Local multi-process preflight (separate evidence)
+
+The supplementary local harness runs actual Shamir collection/reconstruction
+over loopback TCP with distinct custodian processes, timeouts, omissions,
+invalid shares, identity errors and an actual process exit/restart. It does not
+change `results/` or require the purchase dataset. Python 3.12, standard library:
+
+```sh
+python3 scripts/run_local_nodes.py \
+  --config config/local_nodes_preflight.json \
+  --output-dir runs/local-nodes-20261116-a
+python3 scripts/check_local_nodes.py runs/local-nodes-20261116-a
+```
+
+Use a **new** output directory for every run. Exact timing and completion counts
+may vary with same-host scheduling; the artifact checker replays the observed
+run rather than requiring identical timing. Runtime is several minutes.
+
+Read [the protocol](docs/local_nodes_protocol.md) before interpreting results.
+The TrustTrade arm is explicitly the Eq. (12) fallback with matched policy
+minima and synthetic risks, not complete APCS. Published weights are retained;
+the full objective refuses absent deployment cost maps. No cloud rental,
+production validation or inference from independent machine failures is claimed.
+The frozen-study reproduction commands above remain unchanged.
+
+## Multi-Host Pilot Preparation
+
+The separate SSH runner uses pinned host keys and loopback-only share services.
+Its default command only validates configuration and makes no connections:
+
+```sh
+python3 scripts/run_cloud_pilot.py
+```
+
+Read [cloud/README.md](cloud/README.md) for the source ZIP, five-container
+localhost SSH rehearsal, deployment steps, proposed pilot and budget template.
+Local rehearsal is not a cloud experiment. Remote targets, provider/region,
+budget and execution still require separate authorization; formal-study design
+and the complete APCS comparison remain unresolved.
 
 ## Paper item → output file
 

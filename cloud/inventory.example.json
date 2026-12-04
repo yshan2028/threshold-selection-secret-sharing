@@ -1,0 +1,17 @@
+{
+  "schema": "paper2-ssh-inventory/1",
+  "mode": "remote-pilot",
+  "authorised_for_remote": false,
+  "provider": "UNSELECTED",
+  "region": "UNSELECTED",
+  "cost_cap_usd": null,
+  "key_file": "/absolute/path/to/dedicated-experiment-key",
+  "known_hosts": "/absolute/path/to/verified-known-hosts",
+  "nodes": [
+    {"id": 1, "host": "192.0.2.11", "ssh_port": 22, "user": "paper2", "root": "/home/paper2/paper2-cloud", "service_port": 24101},
+    {"id": 2, "host": "192.0.2.12", "ssh_port": 22, "user": "paper2", "root": "/home/paper2/paper2-cloud", "service_port": 24102},
+    {"id": 3, "host": "192.0.2.13", "ssh_port": 22, "user": "paper2", "root": "/home/paper2/paper2-cloud", "service_port": 24103},
+    {"id": 4, "host": "192.0.2.14", "ssh_port": 22, "user": "paper2", "root": "/home/paper2/paper2-cloud", "service_port": 24104},
+    {"id": 5, "host": "192.0.2.15", "ssh_port": 22, "user": "paper2", "root": "/home/paper2/paper2-cloud", "service_port": 24105}
+  ]
+}

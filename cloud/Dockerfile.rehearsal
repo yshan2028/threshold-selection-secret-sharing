@@ -1,0 +1,13 @@
+FROM python:3.12-slim-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends openssh-server \
+    && rm -rf /var/lib/apt/lists/* \
+    && useradd --create-home --shell /bin/sh paper2 \
+    && passwd -d paper2 \
+    && mkdir -p /run/sshd /home/paper2/paper2-cloud
+COPY cloud/rehearsal-entrypoint.sh /rehearsal-entrypoint.sh
+# All local containers deliberately share this fixture; it is not a VM identity.
+RUN chmod 755 /rehearsal-entrypoint.sh \
+    && printf '%s\n' '00000000000000000000000000000000' > /etc/machine-id \
+    && chown -R paper2:paper2 /home/paper2/paper2-cloud
+EXPOSE 22
+ENTRYPOINT ["/rehearsal-entrypoint.sh"]

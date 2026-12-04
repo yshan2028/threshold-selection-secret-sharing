@@ -1,4 +1,4 @@
-# Per-transaction threshold selection with explicit rejection for secret sharing: a matched simulation study against fixed thresholds
+# Availability-constrained threshold selection for secret sharing
 
 本文件为 README.md 的中文版，内容以英文版为准。
 
@@ -28,6 +28,42 @@ python3 scripts/verify_outputs.py       # 从 results/ 重算关键数字，最�
 `verify_outputs.py` 只用标准库。它从保留文件重算表 2 的完成次数和 Wilson 区间、
 逐格 Newcombe 区间（每个种子 45,000 次留出试验）、表 3、表 S1 背后的精确检查，
 以及 12 个种子的汇总；另外重算 `results/context_free/` 中的上下文无关对照。
+
+## 本地多进程预试验
+
+新增测试通过回环 TCP 连接独立托管进程，实际分发、校验并重构 Shamir 份额，
+覆盖超时、遗漏、无效份额、错误身份和进程退出后恢复。不需要购买数据集，
+也不修改原有 `results/`。使用 Python 3.12 标准库：
+
+```sh
+python3 scripts/run_local_nodes.py \
+  --config config/local_nodes_preflight.json \
+  --output-dir runs/local-nodes-20261116-a
+python3 scripts/check_local_nodes.py runs/local-nodes-20261116-a
+```
+
+每次运行必须用新的输出目录。实际耗时和完成次数可能随同机调度变化；
+检查脚本复算本次保留记录，不要求历史时间值逐次一致。
+
+解释结果前请阅读 [实验协议](docs/local_nodes_protocol.md)。
+TrustTrade 对照明确限定为式 (12) 回退规则，使用相同政策最小值和公开声明的
+合成风险输入，不是完整 APCS。已保留原文默认权重；完整目标函数缺少部署成本
+映射时会报错。该测试不代表真实多机或生产验证，也不授权租云服务器。
+原研究复现命令不受影响。
+
+## 多机预试验准备
+
+独立 SSH 运行器固定主机密钥，份额服务仍只监听各主机的回环地址。
+默认命令仅检查配置，不连接网络：
+
+```sh
+python3 scripts/run_cloud_pilot.py
+```
+
+源码部署包、5 容器本地 SSH 演练、部署步骤、预试验配置和预算模板见
+[cloud/README.md](cloud/README.md)。本地演练不是云端实验。
+远端目标、云厂商、地区、预算和实际执行仍需单独授权；正式实验设计和
+完整 APCS 数值比较尚未完成。
 
 ## 论文条目 → 输出文件
 
@@ -85,3 +121,7 @@ Docker。不用 Docker 时，使用 Python 3.12 和 `requirements-lock.txt` 中�
 代码：MIT（见 `LICENSE`）；结果文件和文档：CC BY 4.0。
 数据：Open E-Commerce 1.0，Harvard Dataverse，doi:10.7910/DVN/YGLYDY，CC0 1.0；
 数据文件由 `data/get_data.sh` 下载，不随仓库提供。
+
+## 补充分析（`supplementary/`）
+
+论文表 4（同分规则比较）、表 9（跨请求相关）、图 6（请求内相关）和讨论中运行时间所用的脚本与结果。脚本读取 `results/` 中的保留文件并调用 `scripts/`，不需要下载数据集。运行环境与命令见英文版同名小节；`p1_variants.py`、`e2a_exact.py`、`run_e2ab.py` 重跑后与保存的结果完全一致，计时结果随机器不同而变化。
