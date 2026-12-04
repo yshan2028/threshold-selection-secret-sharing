@@ -1,0 +1,17 @@
+{
+  "arm_outcomes": 3024,
+  "broadcast_requests": 2128,
+  "evidence_level": "cloud-pilot-only",
+  "frozen_files_unchanged": 0,
+  "limitation": "Artifact replay, not an independent network rerun or production/security certification.",
+  "node_events": 10640,
+  "node_status_counts": {
+    "invalid": 152,
+    "timeout": 455,
+    "transport_error": 514,
+    "valid": 9519
+  },
+  "restarts": 2,
+  "status": "PASS",
+  "tunnels_closed": 10
+}

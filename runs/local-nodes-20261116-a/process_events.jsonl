@@ -1,0 +1,68 @@
+{"alive": true, "cycle": 0, "event": "start", "n": 5, "node": 1, "pid": 67603, "port": 60477}
+{"alive": true, "cycle": 0, "event": "start", "n": 5, "node": 2, "pid": 67604, "port": 60478}
+{"alive": true, "cycle": 0, "event": "start", "n": 5, "node": 3, "pid": 67605, "port": 60481}
+{"alive": true, "cycle": 0, "event": "start", "n": 5, "node": 4, "pid": 67606, "port": 60482}
+{"alive": true, "cycle": 0, "event": "start", "n": 5, "node": 5, "pid": 67607, "port": 60483}
+{"alive": false, "condition": "cycle0-n5-process_restart", "event": "injected_exit", "node": 1, "pid": 67603, "request": "cycle0-n5-process_restart-heldout-8"}
+{"alive": true, "condition": "cycle0-n5-process_restart", "event": "recovery", "node": 1, "pid": 67845, "request": "cycle0-n5-process_restart-heldout-12"}
+{"alive": true, "cycle": 0, "event": "start", "n": 9, "node": 1, "pid": 67846, "port": 54800}
+{"alive": true, "cycle": 0, "event": "start", "n": 9, "node": 2, "pid": 67847, "port": 54801}
+{"alive": true, "cycle": 0, "event": "start", "n": 9, "node": 3, "pid": 67848, "port": 54802}
+{"alive": true, "cycle": 0, "event": "start", "n": 9, "node": 4, "pid": 67849, "port": 54804}
+{"alive": true, "cycle": 0, "event": "start", "n": 9, "node": 5, "pid": 67850, "port": 54805}
+{"alive": true, "cycle": 0, "event": "start", "n": 9, "node": 6, "pid": 67851, "port": 54806}
+{"alive": true, "cycle": 0, "event": "start", "n": 9, "node": 7, "pid": 67852, "port": 54807}
+{"alive": true, "cycle": 0, "event": "start", "n": 9, "node": 8, "pid": 67853, "port": 54808}
+{"alive": true, "cycle": 0, "event": "start", "n": 9, "node": 9, "pid": 67854, "port": 54809}
+{"alive": false, "condition": "cycle0-n9-process_restart", "event": "injected_exit", "node": 1, "pid": 67846, "request": "cycle0-n9-process_restart-heldout-8"}
+{"alive": true, "condition": "cycle0-n9-process_restart", "event": "recovery", "node": 1, "pid": 67947, "request": "cycle0-n9-process_restart-heldout-12"}
+{"alive": true, "cycle": 1, "event": "start", "n": 5, "node": 1, "pid": 67953, "port": 58080}
+{"alive": true, "cycle": 1, "event": "start", "n": 5, "node": 2, "pid": 67954, "port": 58081}
+{"alive": true, "cycle": 1, "event": "start", "n": 5, "node": 3, "pid": 67955, "port": 58082}
+{"alive": true, "cycle": 1, "event": "start", "n": 5, "node": 4, "pid": 67956, "port": 58083}
+{"alive": true, "cycle": 1, "event": "start", "n": 5, "node": 5, "pid": 67957, "port": 58084}
+{"alive": false, "condition": "cycle1-n5-process_restart", "event": "injected_exit", "node": 1, "pid": 67953, "request": "cycle1-n5-process_restart-heldout-8"}
+{"alive": true, "condition": "cycle1-n5-process_restart", "event": "recovery", "node": 1, "pid": 68023, "request": "cycle1-n5-process_restart-heldout-12"}
+{"alive": true, "cycle": 1, "event": "start", "n": 9, "node": 1, "pid": 68037, "port": 52683}
+{"alive": true, "cycle": 1, "event": "start", "n": 9, "node": 2, "pid": 68038, "port": 52684}
+{"alive": true, "cycle": 1, "event": "start", "n": 9, "node": 3, "pid": 68039, "port": 52685}
+{"alive": true, "cycle": 1, "event": "start", "n": 9, "node": 4, "pid": 68040, "port": 52686}
+{"alive": true, "cycle": 1, "event": "start", "n": 9, "node": 5, "pid": 68041, "port": 52687}
+{"alive": true, "cycle": 1, "event": "start", "n": 9, "node": 6, "pid": 68042, "port": 52688}
+{"alive": true, "cycle": 1, "event": "start", "n": 9, "node": 7, "pid": 68043, "port": 52689}
+{"alive": true, "cycle": 1, "event": "start", "n": 9, "node": 8, "pid": 68044, "port": 52690}
+{"alive": true, "cycle": 1, "event": "start", "n": 9, "node": 9, "pid": 68045, "port": 52691}
+{"alive": false, "condition": "cycle1-n9-process_restart", "event": "injected_exit", "node": 1, "pid": 68037, "request": "cycle1-n9-process_restart-heldout-8"}
+{"alive": true, "condition": "cycle1-n9-process_restart", "event": "recovery", "node": 1, "pid": 68180, "request": "cycle1-n9-process_restart-heldout-12"}
+{"alive": false, "event": "cleanup", "exitcode": -15, "node": 1, "pid": 67603}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 2, "pid": 67604}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 3, "pid": 67605}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 4, "pid": 67606}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 5, "pid": 67607}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 1, "pid": 67845}
+{"alive": false, "event": "cleanup", "exitcode": -15, "node": 1, "pid": 67846}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 2, "pid": 67847}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 3, "pid": 67848}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 4, "pid": 67849}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 5, "pid": 67850}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 6, "pid": 67851}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 7, "pid": 67852}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 8, "pid": 67853}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 9, "pid": 67854}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 1, "pid": 67947}
+{"alive": false, "event": "cleanup", "exitcode": -15, "node": 1, "pid": 67953}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 2, "pid": 67954}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 3, "pid": 67955}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 4, "pid": 67956}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 5, "pid": 67957}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 1, "pid": 68023}
+{"alive": false, "event": "cleanup", "exitcode": -15, "node": 1, "pid": 68037}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 2, "pid": 68038}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 3, "pid": 68039}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 4, "pid": 68040}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 5, "pid": 68041}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 6, "pid": 68042}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 7, "pid": 68043}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 8, "pid": 68044}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 9, "pid": 68045}
+{"alive": false, "event": "cleanup", "exitcode": 0, "node": 1, "pid": 68180}

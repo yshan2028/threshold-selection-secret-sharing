@@ -1,0 +1,19 @@
+Server listening on 0.0.0.0 port 22.
+Server listening on :: port 22.
+kex_exchange_identification: Connection closed by remote host
+Connection closed by 172.17.0.1 port 55270
+Accepted publickey for paper2 from 172.17.0.1 port 55280 ssh2: ED25519 SHA256:qM+L3/kqA870ACNauhasV8Dj9tX6jKG2HSE67YODH3M
+Received disconnect from 172.17.0.1 port 55280:11: disconnected by user
+Disconnected from user paper2 172.17.0.1 port 55280
+Accepted publickey for paper2 from 172.17.0.1 port 55286 ssh2: ED25519 SHA256:qM+L3/kqA870ACNauhasV8Dj9tX6jKG2HSE67YODH3M
+Received disconnect from 172.17.0.1 port 55286:11: disconnected by user
+Disconnected from user paper2 172.17.0.1 port 55286
+Accepted publickey for paper2 from 172.17.0.1 port 61718 ssh2: ED25519 SHA256:qM+L3/kqA870ACNauhasV8Dj9tX6jKG2HSE67YODH3M
+Accepted publickey for paper2 from 172.17.0.1 port 56706 ssh2: ED25519 SHA256:qM+L3/kqA870ACNauhasV8Dj9tX6jKG2HSE67YODH3M
+Received disconnect from 172.17.0.1 port 56706:11: disconnected by user
+Disconnected from user paper2 172.17.0.1 port 56706
+Accepted publickey for paper2 from 172.17.0.1 port 56720 ssh2: ED25519 SHA256:qM+L3/kqA870ACNauhasV8Dj9tX6jKG2HSE67YODH3M
+Received disconnect from 172.17.0.1 port 56720:11: disconnected by user
+Disconnected from user paper2 172.17.0.1 port 56720
+Received disconnect from 172.17.0.1 port 61718:11: disconnected by user
+Disconnected from user paper2 172.17.0.1 port 61718

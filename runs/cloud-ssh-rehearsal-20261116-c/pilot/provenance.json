@@ -1,0 +1,26 @@
+{
+  "code_sha256": {
+    "cloud/protocol.md": "8c7f57e4284de8255184c7a5c22188979a1b7e5ed33917c95091987529d10098",
+    "scripts/build_cloud_bundle.py": "1fbd4b59ff3d041cb29717b63e0f6f6e162c8f4ea5e1fa850455d81bddc7ac84",
+    "scripts/check_cloud_pilot.py": "82df92348f83db1dc4c8f9c07d7f4f418710b6c088fdf84b086105feeaf4d24b",
+    "scripts/check_local_nodes.py": "785a10666738d96bee8758cb21bada0bc4d6e39fda9ff951bbdf43d1f59612b6",
+    "scripts/cloud_budget.py": "41e321a2a5e4a10e3fb932967afba05ba17945ba4c2b78d69c21488f71bab3a5",
+    "scripts/cloud_custodian.py": "0d0a1517e3e73c309f865f5417821813689e209a0b9d005dcd79a738a810dc38",
+    "scripts/cloud_local_rehearsal.py": "78e9c7ee1475c85ebb5e6b6e4db46441fee70673e7738d09b1130d1b053ac07c",
+    "scripts/cloud_transport.py": "70d68d150deae03347183d14d393f9bc872e01066f0a3cb2c9da88bad3f170f8",
+    "scripts/deploy_cloud_bundle.py": "5969e34e34d03599153b85ff609dac8961b6d353e9ef25342e821a738bfd130f",
+    "scripts/local_nodes_comparators.py": "a3e547308c5ac38d633cebe67e5793bbf93581a845a3380ada6149f02d24bc89",
+    "scripts/local_nodes_service.py": "4091d2a03eb07f2d739f3b6eb7303397ede29707b9ca79e5ebbd8e9e3e39a881",
+    "scripts/run_cloud_pilot.py": "337c74096defd04cbddf7f5c9defc819264f6ea4e20703f908846aebbf7b8c88",
+    "scripts/run_local_nodes.py": "9ee5d11797d2c53799877d015479b760731a228367c63ef5e120e7c558908040",
+    "scripts/threshold_rule.py": "4e9a06608dd22519652e32337c12a1e8a3d3b3145200028b66070425226e67e6"
+  },
+  "evidence_level": "local-ssh-rehearsal-only",
+  "inventory_sha256": "9e332c6e22ace6048560f8859f7e71c1e50450ade43df7232a359b611aa03c9f",
+  "original_config_sha256": "a00b6116ef5efa1ea7e4ee03bec8b012624aa7102fdd47f5f2c95b7fde105c0a",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "run_id": "rehearsal-057437b828",
+  "ssh_version": "OpenSSH_10.5p1, LibreSSL 3.3.6",
+  "started_utc": "2026-11-16T07:14:28.893446+00:00",
+  "transport": "OpenSSH pinned local forwarding; not raw TCP cloud latency"
+}

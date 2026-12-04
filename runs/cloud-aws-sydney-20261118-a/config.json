@@ -1,0 +1,23 @@
+{
+  "calibration_requests": 128,
+  "committees": [
+    5
+  ],
+  "cycles": 2,
+  "deadline_ms": 200,
+  "evidence_level": "cloud-pilot-only",
+  "hard_timeout_seconds": 1800,
+  "heldout_requests": 24,
+  "request_interval_ms": 100,
+  "scenarios": [
+    "healthy",
+    "omission",
+    "slow",
+    "burst",
+    "invalid_share",
+    "duplicate_identity",
+    "process_restart"
+  ],
+  "schema": "paper2-cloud-pilot/1",
+  "seed": 20261117
+}

@@ -1,0 +1,33 @@
+{
+  "code_sha256": {
+    "config/local_nodes_preflight.json": "5b39521da007051d2c2d3c78bb97df45c5bd3e4963f1e28582629ff449cdcf86",
+    "docs/local_nodes_protocol.md": "937c4ca4025b64ae5515c8724c096ff92d87b6deb2d89e4eaecf7c939bf08999",
+    "scripts/check_local_nodes.py": "785a10666738d96bee8758cb21bada0bc4d6e39fda9ff951bbdf43d1f59612b6",
+    "scripts/local_nodes_comparators.py": "a3e547308c5ac38d633cebe67e5793bbf93581a845a3380ada6149f02d24bc89",
+    "scripts/local_nodes_service.py": "4091d2a03eb07f2d739f3b6eb7303397ede29707b9ca79e5ebbd8e9e3e39a881",
+    "scripts/run_local_nodes.py": "9ee5d11797d2c53799877d015479b760731a228367c63ef5e120e7c558908040",
+    "scripts/threshold_rule.py": "4e9a06608dd22519652e32337c12a1e8a3d3b3145200028b66070425226e67e6",
+    "tests/test_local_nodes.py": "593ad4a563f4e50e7ed7c64f4b6aab9456b2db014cd3ea5b2e1ab3022eecbc4b"
+  },
+  "command": [
+    "scripts/run_local_nodes.py",
+    "--config",
+    "config/local_nodes_preflight.json",
+    "--output-dir",
+    "runs/local-nodes-20261116-a"
+  ],
+  "coordinator_pid": 67588,
+  "evidence_level": "local-preflight-only",
+  "executable": "<python>/bin/python3",
+  "git_head": "e115b42c39e28490ac88919e6020de0453888b29",
+  "git_status": "M README.md\n?? config/\n?? docs/local_nodes_protocol.md\n?? runs/\n?? scripts/check_local_nodes.py\n?? scripts/local_nodes_comparators.py\n?? scripts/local_nodes_service.py\n?? scripts/run_local_nodes.py\n?? tests/test_local_nodes.py",
+  "logical_cpus": 12,
+  "machine": "arm64",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "processor": "arm",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "source_doi": "10.3390/electronics15122646",
+  "source_pdf_sha256": "9f59978a8a8772de19807469753ce09ab8f6197f8e4a1d0226e035a0602a0a42",
+  "source_scope": "Eq. (8), Eq. (12), Table 5; not complete APCS",
+  "started_utc": "2026-11-16T05:41:38.337271+00:00"
+}

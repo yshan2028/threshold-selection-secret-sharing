@@ -1,0 +1,45 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.rehearsal
+#1 transferring dockerfile: 695B done
+#1 DONE 0.0s
+
+#2 [auth] library/python:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#3 DONE 1.6s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/4] FROM docker.io/library/python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df
+#5 resolve docker.io/library/python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 76B done
+#6 DONE 0.0s
+
+#7 [2/4] RUN apt-get update && apt-get install -y --no-install-recommends openssh-server     && rm -rf /var/lib/apt/lists/*     && useradd --create-home --shell /bin/sh paper2     && passwd -d paper2     && mkdir -p /run/sshd /home/paper2/paper2-cloud
+#7 CACHED
+
+#8 [3/4] COPY cloud/rehearsal-entrypoint.sh /rehearsal-entrypoint.sh
+#8 CACHED
+
+#9 [4/4] RUN chmod 755 /rehearsal-entrypoint.sh     && printf '%s\n' '00000000000000000000000000000000' > /etc/machine-id     && chown -R paper2:paper2 /home/paper2/paper2-cloud
+#9 CACHED
+
+#10 exporting to image
+#10 exporting layers done
+#10 exporting manifest sha256:859fc086475024b0dbf73f4bf9272750fdbbc0159eedbc14c03ac184b64f2806 done
+#10 exporting config sha256:c906786204c43526661d4008dc72fdd59616815693754b937bbe66edbc745f79 done
+#10 exporting attestation manifest sha256:6d705ff0171dd213de36619e2973abf8333ac2ea9767d85c1384a89ad9ccd4bc done
+#10 exporting manifest list sha256:e29e8ac99b9e34ce170bbeb755ee7a59e2c4790f2608d7e0cf8606487ca597c8 done
+#10 naming to docker.io/library/paper2-ssh-rehearsal:057437b828 done
+#10 unpacking to docker.io/library/paper2-ssh-rehearsal:057437b828
+#10 unpacking to docker.io/library/paper2-ssh-rehearsal:057437b828 0.9s done
+#10 DONE 0.9s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/1993izl561gxz8vs0508hje2s

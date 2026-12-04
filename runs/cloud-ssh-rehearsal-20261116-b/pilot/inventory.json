@@ -1,0 +1,50 @@
+{
+  "authorised_for_remote": false,
+  "cost_cap_usd": null,
+  "mode": "local-ssh-rehearsal",
+  "nodes": [
+    {
+      "host": "127.0.0.1",
+      "id": 1,
+      "root": "/home/paper2/paper2-cloud",
+      "service_port": 24101,
+      "ssh_port": 51372,
+      "user": "paper2"
+    },
+    {
+      "host": "127.0.0.1",
+      "id": 2,
+      "root": "/home/paper2/paper2-cloud",
+      "service_port": 24102,
+      "ssh_port": 51376,
+      "user": "paper2"
+    },
+    {
+      "host": "127.0.0.1",
+      "id": 3,
+      "root": "/home/paper2/paper2-cloud",
+      "service_port": 24103,
+      "ssh_port": 51380,
+      "user": "paper2"
+    },
+    {
+      "host": "127.0.0.1",
+      "id": 4,
+      "root": "/home/paper2/paper2-cloud",
+      "service_port": 24104,
+      "ssh_port": 51383,
+      "user": "paper2"
+    },
+    {
+      "host": "127.0.0.1",
+      "id": 5,
+      "root": "/home/paper2/paper2-cloud",
+      "service_port": 24105,
+      "ssh_port": 51385,
+      "user": "paper2"
+    }
+  ],
+  "provider": "local-docker",
+  "region": "same-host",
+  "schema": "paper2-ssh-inventory/1"
+}

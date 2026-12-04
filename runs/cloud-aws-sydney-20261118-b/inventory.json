@@ -1,0 +1,50 @@
+{
+  "authorised_for_remote": true,
+  "cost_cap_usd": 20,
+  "mode": "remote-pilot",
+  "nodes": [
+    {
+      "host": "203.0.113.1",
+      "id": 1,
+      "root": "/home/paper2/paper2-cloud",
+      "service_port": 24101,
+      "ssh_port": 22,
+      "user": "paper2"
+    },
+    {
+      "host": "203.0.113.2",
+      "id": 2,
+      "root": "/home/paper2/paper2-cloud",
+      "service_port": 24102,
+      "ssh_port": 22,
+      "user": "paper2"
+    },
+    {
+      "host": "203.0.113.3",
+      "id": 3,
+      "root": "/home/paper2/paper2-cloud",
+      "service_port": 24103,
+      "ssh_port": 22,
+      "user": "paper2"
+    },
+    {
+      "host": "203.0.113.4",
+      "id": 4,
+      "root": "/home/paper2/paper2-cloud",
+      "service_port": 24104,
+      "ssh_port": 22,
+      "user": "paper2"
+    },
+    {
+      "host": "203.0.113.5",
+      "id": 5,
+      "root": "/home/paper2/paper2-cloud",
+      "service_port": 24105,
+      "ssh_port": 22,
+      "user": "paper2"
+    }
+  ],
+  "provider": "AWS Lightsail",
+  "region": "ap-southeast-2",
+  "schema": "paper2-ssh-inventory/1"
+}

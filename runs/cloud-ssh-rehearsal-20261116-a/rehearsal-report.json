@@ -1,0 +1,44 @@
+{
+  "cloud_connections": 0,
+  "cloud_resources_created": 0,
+  "containers_created": 5,
+  "containers_removed": 5,
+  "deployment": [
+    {
+      "archive_sha256": "2249798808627865c4d1866b31aa9c90e40b93bdceee9b6bae0803e52a5657d8",
+      "files": 21,
+      "node": 1,
+      "status": "PASS"
+    },
+    {
+      "archive_sha256": "2249798808627865c4d1866b31aa9c90e40b93bdceee9b6bae0803e52a5657d8",
+      "files": 21,
+      "node": 2,
+      "status": "PASS"
+    },
+    {
+      "archive_sha256": "2249798808627865c4d1866b31aa9c90e40b93bdceee9b6bae0803e52a5657d8",
+      "files": 21,
+      "node": 3,
+      "status": "PASS"
+    },
+    {
+      "archive_sha256": "2249798808627865c4d1866b31aa9c90e40b93bdceee9b6bae0803e52a5657d8",
+      "files": 21,
+      "node": 4,
+      "status": "PASS"
+    },
+    {
+      "archive_sha256": "2249798808627865c4d1866b31aa9c90e40b93bdceee9b6bae0803e52a5657d8",
+      "files": 21,
+      "node": 5,
+      "status": "PASS"
+    }
+  ],
+  "evidence_level": "local-ssh-rehearsal-only",
+  "existing_deployment_preserved": true,
+  "failure": "Traceback (most recent call last):\n  File \"<repo>/scripts/cloud_local_rehearsal.py\", line 120, in rehearse\n    run(config_path, inventory_path, f\"rehearsal-{token}\", output / \"pilot\")\n  File \"<repo>/scripts/run_cloud_pilot.py\", line 204, in run\n    asyncio.run(asyncio.wait_for(execute(config, inventory, run_id, out, recorder),\n  File \"<python>/lib/python3.12/asyncio/runners.py\", line 195, in run\n    return runner.run(main)\n           ^^^^^^^^^^^^^^^^\n  File \"<python>/lib/python3.12/asyncio/runners.py\", line 118, in run\n    return self._loop.run_until_complete(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<python>/lib/python3.12/asyncio/base_events.py\", line 691, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"<python>/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"<repo>/scripts/run_cloud_pilot.py\", line 82, in execute\n    info = await remote_call(inventory, target, remote_run, \"start\",\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/scripts/run_cloud_pilot.py\", line 65, in remote_call\n    return await asyncio.shield(task)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<python>/lib/python3.12/asyncio/threads.py\", line 25, in to_thread\n    return await loop.run_in_executor(None, func_call)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<python>/lib/python3.12/concurrent/futures/thread.py\", line 59, in run\n    result = self.fn(*self.args, **self.kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<repo>/scripts/cloud_transport.py\", line 98, in supervisor\n    raise RuntimeError(f\"SSH {operation} failed for node {node['id']}: {result.stderr.strip()}\")\nRuntimeError: SSH start failed for node 1: Traceback (most recent call last):\n  File \"/home/paper2/paper2-cloud/scripts/cloud_custodian.py\", line 155, in <module>\n    main()\n  File \"/home/paper2/paper2-cloud/scripts/cloud_custodian.py\", line 142, in main\n    raise RuntimeError(\"Custodian exited before ready.\")\nRuntimeError: Custodian exited before ready.\n",
+  "image": "sha256:d0ef20b57a6d1bcfb555e7572fb94cadd6b4fe2db98cfedc3c676ad751ed947c",
+  "status": "FAIL",
+  "wrong_host_key_rejected": true
+}

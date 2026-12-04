@@ -1,0 +1,18 @@
+{
+  "arm_outcomes": 6048,
+  "broadcast_requests": 4256,
+  "checks": "hashes, material, faults, response validity, calibration, decisions, interpolation, summary, restart, cleanup",
+  "evidence_level": "local-preflight-only",
+  "frozen_files_unchanged": 134,
+  "limit": "Artifact replay cannot independently remeasure historical wall-clock execution or establish multi-host validity.",
+  "node_events": 29792,
+  "node_status_counts": {
+    "invalid": 304,
+    "timeout": 1281,
+    "transport_error": 1485,
+    "valid": 26722
+  },
+  "processes": 32,
+  "restarts": 4,
+  "status": "PASS"
+}
