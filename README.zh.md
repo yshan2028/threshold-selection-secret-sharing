@@ -29,57 +29,56 @@ python3 scripts/verify_outputs.py       # 从 results/ 重算关键数字，最�
 逐格 Newcombe 区间（每个种子 45,000 次留出试验）、表 3、表 S1 背后的精确检查，
 以及 12 个种子的汇总；另外重算 `results/context_free/` 中的上下文无关对照。
 
-## 本地多进程预试验
+## 云端试验记录（`runs/`）
 
-新增测试通过回环 TCP 连接独立托管进程，实际分发、校验并重构 Shamir 份额，
-覆盖超时、遗漏、无效份额、错误身份和进程退出后恢复。不需要购买数据集，
-也不修改原有 `results/`。使用 Python 3.12 标准库：
+`runs/cloud-aws-sydney-20261118-{a,b,c}` 是表 10 的三次云端运行，网络地址已脱敏（见 `runs/REDACTION.md`）。
 
-```sh
-python3 scripts/run_local_nodes.py \
-  --config config/local_nodes_preflight.json \
-  --output-dir runs/local-nodes-20261116-a
-python3 scripts/check_local_nodes.py runs/local-nodes-20261116-a
-```
-
-每次运行必须用新的输出目录。实际耗时和完成次数可能随同机调度变化；
-检查脚本复算本次保留记录，不要求历史时间值逐次一致。
-
-解释结果前请阅读 [实验协议](docs/local_nodes_protocol.md)。
-TrustTrade 对照明确限定为式 (12) 回退规则，使用相同政策最小值和公开声明的
-合成风险输入，不是完整 APCS。已保留原文默认权重；完整目标函数缺少部署成本
-映射时会报错。该测试不代表真实多机或生产验证，也不授权租云服务器。
-原研究复现命令不受影响。
-
-## 多机预试验准备
-
-独立 SSH 运行器固定主机密钥，份额服务仍只监听各主机的回环地址。
-默认命令仅检查配置，不连接网络：
+| 文件 | 内容 |
+|---|---|
+| `calibration.jsonl` | 每个周期、每个场景 128 次校准请求各自收到的有效份额数 |
+| `decisions.jsonl` | 每组每种方法的门限或拒绝 |
+| `outcomes.jsonl` | 每个请求、每组、每种方法的配对留出结果，完成时间以毫秒计 |
+| `node_events.jsonl` | 每个托管方（编号 1 到 5）的响应类别和耗时 |
+| `provenance.json`、`run_status.json` | 代码哈希、开始和结束时间（UTC） |
 
 ```sh
-python3 scripts/run_cloud_pilot.py
+python3 scripts/check_cloud_pilot.py runs/cloud-aws-sydney-20261118-a   # 重算每个决定和结果
 ```
 
-源码部署包、5 容器本地 SSH 演练、部署步骤、预试验配置和预算模板见
-[cloud/README.md](cloud/README.md)。本地演练不是云端实验。
-远端目标、云厂商、地区、预算和实际执行仍需单独授权；正式实验设计和
-完整 APCS 数值比较尚未完成。
+## 数据准备与随机种子
+
+`scripts/threshold_rule.py` 包含全部步骤：日期窗口、受访者划分（编号排序，前 70% 用于校准）、
+三分位点（线性插值，等于分位点的值归入较低组）和各随机流的种子。
+
+| 随机流 | 种子 |
+|---|---|
+| 校准日志 | `base + 1,000,000 + 10,000 n + q%` |
+| 留出试验 | `base + 2,000,000 + 10,000 n + 100 q% + 10 run + 组序号` |
+| Bootstrap | `base + 3,000,000 + 10,000 n + q%` |
+
+基础种子为 20260928（主）、20261010（第二）和 `results_seeds/seeds.txt` 中的 12 个。
 
 ## 论文条目 → 输出文件
 
 | 论文条目 | 输出文件 |
 |---|---|
-| 表 2（所选阈值、留出完成率） | `results/heldout/seed20260928/context_cells.csv` |
-| 表 3（精确要求检查） | `results/exact_check.txt` |
-| 表 4（匹配完成率） | `results/heldout/seed20260928/pooled_nq.csv`；覆盖率见 `results/primary/seed20260928/summary.csv` |
-| 图 1、图 2 | `results/figures/fig1_heldout_completion.*`、`fig2_fixed_minus_tmin.*` |
-| 第 5.2 节和第 6 节事后检查（oracle、Clopper-Pearson、q 余量、相关响应、t_min 比例） | `results/independent_checks.txt` |
-| 第 6 节，第二种子 | `results/*/seed20261010/`、`results/seed_comparison/` |
-| 第 6 节，另外 12 个种子 | `results_seeds/summary.csv`（逐种子：`results_seeds/seed<N>/`） |
-| 表 S1、图 S1 | `results/sensitivity/seed20260928/`、`results/figures/figS1_sensitivity.*` |
-| 表 S2（参数） | `scripts/threshold_rule.py` 顶部的常量 |
-| 以上表格的可读汇总 | `results/tables.md` |
-| 补充：重复校准下的精确运行特性；同样校准的上下文无关对照 | `results/operating_characteristics/`、`results/context_free/`（`summary.md`；判定标准事先写在 `docs/preregistered_expectations.md`） |
+| Table 2 (selected thresholds and held-out completions) | `results/heldout/seed20260928/context_cells.csv` |
+| Table 3 (exact policy check) | `results/exact_check.txt` |
+| Table 4 (tie-breaking rules) | `supplementary/p1_results.json` |
+| Table 5 (matched completion) | `results/heldout/seed20260928/pooled_nq.csv`; coverage from `results/primary/seed20260928/summary.csv` |
+| Table 6 (context-free baseline) | `results/context_free/` |
+| Table 7 (calibration rules) | `supplementary/revision1/exact_results.json`; first version in `results/operating_characteristics/` |
+| Table 8 (one-factor sensitivity) | `results/sensitivity/seed20260928/` |
+| Table 9 (serial correlation) | `supplementary/revision1/blocks_results.json` |
+| Table 10 (cloud pilot) | `runs/cloud-aws-sydney-20261118-{a,b,c}/` |
+| Table 11 (replayed schedules) | `supplementary/revision1/replay_results.json` |
+| Fig. 2, Fig. 4 | `results/figures/fig1_heldout_completion.*`, `fig2_fixed_minus_tmin.*` |
+| Fig. 6 (within-request correlation) | `supplementary/e2a_exact_results.json`, `supplementary/e2ab_results.json` |
+| Sections 5.2 and 6, exact-model checks | `results/independent_checks.txt` |
+| Section 6.1, second seed | `results/*/seed20261010/`, `results/seed_comparison/` |
+| Section 6.1, twelve further seeds | `results_seeds/summary.csv` (per seed: `results_seeds/seed<N>/`) |
+| Study parameters | constants at the top of `scripts/threshold_rule.py` |
+| Simulation tables in one readable file | `results/tables.md` |
 
 重跑的图使用 Matplotlib 自带的 STIXGeneral；论文印刷版用 Times New Roman，数据相同。
 要画出与论文相同字体的图（需要 Matplotlib 和含 `Times New Roman*.ttf` 的文件夹，
@@ -124,4 +123,6 @@ Docker。不用 Docker 时，使用 Python 3.12 和 `requirements-lock.txt` 中�
 
 ## 补充分析（`supplementary/`）
 
-论文表 4（同分规则比较）、表 9（跨请求相关）、图 6（请求内相关）和讨论中运行时间所用的脚本与结果。脚本读取 `results/` 中的保留文件并调用 `scripts/`，不需要下载数据集。运行环境与命令见英文版同名小节；`p1_variants.py`、`e2a_exact.py`、`run_e2ab.py` 重跑后与保存的结果完全一致，计时结果随机器不同而变化。
+表 4（同分规则比较）、图 6（请求内相关）以及份额生成和重建耗时的脚本与结果在 `supplementary/`；
+表 7（精确检验）、表 9（跨请求相关）、表 11（故障重放）在 `supplementary/revision1/`，
+说明见 [supplementary/revision1/README.md](supplementary/revision1/README.md)。不需要下载数据集。

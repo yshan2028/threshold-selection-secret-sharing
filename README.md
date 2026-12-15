@@ -29,21 +29,23 @@ python3 scripts/verify_outputs.py       # recompute key numbers from results/, e
 `verify_outputs.py` uses only the standard library. From the retained files
 it recomputes the Table 2 counts and Wilson intervals and the per-cell
 Newcombe intervals (45,000 held-out trials per seed), Table 3, the exact
-checks behind Table S1 and the twelve-seed summary.
-It also recomputes the context-free comparison in `results/context_free/`.
+checks behind Table 8 and the twelve-seed summary.
+It also recomputes the context-free comparison (Table 6) in `results/context_free/`.
 
 ## Supplementary analyses (`supplementary/`)
 
 Scripts and outputs behind the tie-breaking comparison (Table 4), the
-serial-correlation study (Table 9), the within-request correlation results
-(Fig. 6) and the runtime figures in the Discussion. They read the retained
+within-request correlation results (Fig. 6) and the sharing and reconstruction
+times in the Discussion. The exact tests (Table 7), the serial-correlation study
+(Table 9) and the schedule replay (Table 11) are in
+[`supplementary/revision1/`](supplementary/revision1/README.md). They read the retained
 files in `results/` and reuse `scripts/`; no dataset download is needed.
 
 | Paper item | Script | Output |
 |---|---|---|
 | Table 4, collusion probabilities | `p1_variants.py` | `p1_results.json` |
 | Fig. 6 and its text (exact) | `e2a_exact.py` | `e2a_exact_results.json` |
-| Fig. 6 Monte Carlo check, Table 9 | `run_e2ab.py` (NumPy) | `e2ab_results.json`, `run_e2ab.log` |
+| Fig. 6 Monte Carlo check | `run_e2ab.py` (NumPy) | `e2ab_results.json`, `run_e2ab.log` |
 | Runtime per decision, sharing, reconstruction | `run_timing.py OUT.json` | `timing_results.json` |
 
 The recorded runs used Python 3.12 on arm64 (NumPy 1.26.4 for `run_e2ab.py`),
@@ -60,61 +62,72 @@ python3 run_e2ab.py          # needs numpy
 python3 run_timing.py timing.json
 ```
 
-## Local multi-process preflight (separate evidence)
+## Cloud pilot records (`runs/`)
 
-The supplementary local harness runs actual Shamir collection/reconstruction
-over loopback TCP with distinct custodian processes, timeouts, omissions,
-invalid shares, identity errors and an actual process exit/restart. It does not
-change `results/` or require the purchase dataset. Python 3.12, standard library:
+`runs/cloud-aws-sydney-20261118-{a,b,c}` are the three cloud runs of Table 10.
+Network addresses were redacted (`runs/REDACTION.md`).
 
-```sh
-python3 scripts/run_local_nodes.py \
-  --config config/local_nodes_preflight.json \
-  --output-dir runs/local-nodes-20261116-a
-python3 scripts/check_local_nodes.py runs/local-nodes-20261116-a
-```
-
-Use a **new** output directory for every run. Exact timing and completion counts
-may vary with same-host scheduling; the artifact checker replays the observed
-run rather than requiring identical timing. Runtime is several minutes.
-
-Read [the protocol](docs/local_nodes_protocol.md) before interpreting results.
-The TrustTrade arm is explicitly the Eq. (12) fallback with matched policy
-minima and synthetic risks, not complete APCS. Published weights are retained;
-the full objective refuses absent deployment cost maps. No cloud rental,
-production validation or inference from independent machine failures is claimed.
-The frozen-study reproduction commands above remain unchanged.
-
-## Multi-Host Pilot Preparation
-
-The separate SSH runner uses pinned host keys and loopback-only share services.
-Its default command only validates configuration and makes no connections:
+| File | Content |
+|---|---|
+| `calibration.jsonl` | valid-share count of each of the 128 calibration requests, per cycle and scenario |
+| `decisions.jsonl` | threshold or refusal for each group and method |
+| `outcomes.jsonl` | matched held-out outcome per request, group, and method, with completion time in ms |
+| `node_events.jsonl` | response class and elapsed time of each custodian (numbered 1 to 5) |
+| `provenance.json`, `run_status.json` | code hashes, start and finish times (UTC) |
 
 ```sh
-python3 scripts/run_cloud_pilot.py
+python3 scripts/check_cloud_pilot.py runs/cloud-aws-sydney-20261118-a   # recompute every decision and outcome
 ```
 
-Read [cloud/README.md](cloud/README.md) for the source ZIP, five-container
-localhost SSH rehearsal, deployment steps, proposed pilot and budget template.
-Local rehearsal is not a cloud experiment. Remote targets, provider/region,
-budget and execution still require separate authorization; formal-study design
-and the complete APCS comparison remain unresolved.
+The TrustTrade arm in these runs is its closed-form Eq. (12) with matched policy
+minima. Deployment steps are in [cloud/README.md](cloud/README.md), and the run
+protocol is in [cloud/protocol.md](cloud/protocol.md). The harness also runs on
+one machine over loopback TCP with Python 3.12 and no further packages:
+
+```sh
+python3 scripts/run_local_nodes.py --config config/local_nodes_preflight.json --output-dir runs/my-run
+python3 scripts/check_local_nodes.py runs/my-run
+```
+
+## Data preparation and seeds
+
+`scripts/threshold_rule.py` holds the whole recipe: the date window, the
+respondent split (identifiers sorted, first 70% to calibration), the tertiles
+(linear interpolation; a value equal to a tertile goes to the lower group), and
+the stream seeds.
+
+| Stream | Seed |
+|---|---|
+| Calibration log | `base + 1,000,000 + 10,000 n + q%` |
+| Held-out trials | `base + 2,000,000 + 10,000 n + 100 q% + 10 run + group index` |
+| Bootstrap | `base + 3,000,000 + 10,000 n + q%` |
+
+Base seeds are 20260928 (primary), 20261010 (second), and those in
+`results_seeds/seeds.txt`. The correlated-response generators are in
+`supplementary/e2a_exact.py`, `supplementary/run_e2ab.py`, and
+`supplementary/revision1/blocks.py`.
 
 ## Paper item → output file
 
 | Paper item | Output file |
 |---|---|
-| Table 2 (selected thresholds, held-out completion) | `results/heldout/seed20260928/context_cells.csv` |
-| Table 3 (exact requirement check) | `results/exact_check.txt` |
-| Table 4 (matched completion) | `results/heldout/seed20260928/pooled_nq.csv`; coverage from `results/primary/seed20260928/summary.csv` |
-| Figure 1, Figure 2 | `results/figures/fig1_heldout_completion.*`, `fig2_fixed_minus_tmin.*` |
-| Section 5.2 and 6 post hoc checks (oracle, Clopper-Pearson, q margin, correlated responses, t_min fractions) | `results/independent_checks.txt` |
-| Section 6, second seed | `results/*/seed20261010/`, `results/seed_comparison/` |
-| Section 6, twelve further seeds | `results_seeds/summary.csv` (per seed: `results_seeds/seed<N>/`) |
-| Table S1, Figure S1 | `results/sensitivity/seed20260928/`, `results/figures/figS1_sensitivity.*` |
-| Table S2 (parameters) | constants at the top of `scripts/threshold_rule.py` |
-| All tables above in one readable file | `results/tables.md` |
-| Supplementary: exact operating characteristics under repeated calibration; context-free baseline | `results/operating_characteristics/`, `results/context_free/` (`summary.md`; criteria fixed in advance in `docs/preregistered_expectations.md`) |
+| Table 2 (selected thresholds and held-out completions) | `results/heldout/seed20260928/context_cells.csv` |
+| Table 3 (exact policy check) | `results/exact_check.txt` |
+| Table 4 (tie-breaking rules) | `supplementary/p1_results.json` |
+| Table 5 (matched completion) | `results/heldout/seed20260928/pooled_nq.csv`; coverage from `results/primary/seed20260928/summary.csv` |
+| Table 6 (context-free baseline) | `results/context_free/` |
+| Table 7 (calibration rules) | `supplementary/revision1/exact_results.json`; first version in `results/operating_characteristics/` |
+| Table 8 (one-factor sensitivity) | `results/sensitivity/seed20260928/` |
+| Table 9 (serial correlation) | `supplementary/revision1/blocks_results.json` |
+| Table 10 (cloud pilot) | `runs/cloud-aws-sydney-20261118-{a,b,c}/` |
+| Table 11 (replayed schedules) | `supplementary/revision1/replay_results.json` |
+| Fig. 2, Fig. 4 | `results/figures/fig1_heldout_completion.*`, `fig2_fixed_minus_tmin.*` |
+| Fig. 6 (within-request correlation) | `supplementary/e2a_exact_results.json`, `supplementary/e2ab_results.json` |
+| Sections 5.2 and 6, exact-model checks | `results/independent_checks.txt` |
+| Section 6.1, second seed | `results/*/seed20261010/`, `results/seed_comparison/` |
+| Section 6.1, twelve further seeds | `results_seeds/summary.csv` (per seed: `results_seeds/seed<N>/`) |
+| Study parameters | constants at the top of `scripts/threshold_rule.py` |
+| Simulation tables in one readable file | `results/tables.md` |
 
 Rerun figures use STIXGeneral (shipped with Matplotlib); the paper prints the
 same data in Times New Roman. To draw that font (needs Matplotlib and a folder
@@ -130,6 +143,8 @@ FIG_FONT="Times New Roman" FONT_DIR=<folder> python3 scripts/figures.py --output
 ```
 data/            get_data.sh and manifest.json (source, checksums, date window)
 scripts/         threshold_rule.py (shared code) and one script per step
+supplementary/   added analyses; revision1/ holds Tables 7, 9 and 11
+runs/            cloud pilot and local run records
 tests/           unit and known-answer tests
 results/         retained outputs for the two main seeds
 results_seeds/   retained outputs for the twelve further seeds
