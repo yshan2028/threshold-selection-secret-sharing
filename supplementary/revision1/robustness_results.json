@@ -1,0 +1,92 @@
+{
+ "correlation 0.05|matched|base": {
+  "unsafe": 0.01103464987488907,
+  "worst": 0.005604431440934949,
+  "rejected": 4.982793178062851
+ },
+ "correlation 0.05|calibrated at 0|base": {
+  "unsafe": 1.976463144459839,
+  "worst": 0.8334010551564367,
+  "rejected": 2.858066110860567
+ },
+ "correlation 0.05|matched|recommended": {
+  "unsafe": 0.03563631613182954,
+  "worst": 0.028796529232567994,
+  "rejected": 4.838508621997253
+ },
+ "correlation 0.05|calibrated at 0|recommended": {
+  "unsafe": 2.616752484159683,
+  "worst": 0.9848954778341077,
+  "rejected": 2.3730405897542397
+ },
+ "correlation 0.1|matched|base": {
+  "unsafe": 0.006202592490040493,
+  "worst": 0.006085579357825199,
+  "rejected": 4.999954895591251
+ },
+ "correlation 0.1|calibrated at 0|base": {
+  "unsafe": 3.820720304987364,
+  "worst": 0.9999953074092107,
+  "rejected": 2.858066110860567
+ },
+ "correlation 0.1|matched|recommended": {
+  "unsafe": 0.043022708385420765,
+  "worst": 0.04247364311922065,
+  "rejected": 4.999481794428913
+ },
+ "correlation 0.1|calibrated at 0|recommended": {
+  "unsafe": 4.584254820207317,
+  "worst": 0.9999999971708444,
+  "rejected": 2.3730405897542397
+ },
+ "correlation 0.2|matched|base": {
+  "unsafe": 0.005070342030999073,
+  "worst": 0.003025066425247726,
+  "rejected": 5.000305039059174
+ },
+ "correlation 0.2|calibrated at 0|base": {
+  "unsafe": 3.820720143842317,
+  "worst": 0.9999953074092107,
+  "rejected": 2.858066110860567
+ },
+ "correlation 0.2|matched|recommended": {
+  "unsafe": 0.01885937724157098,
+  "worst": 0.013504281559465457,
+  "rejected": 5.0000069720387925
+ },
+ "correlation 0.2|calibrated at 0|recommended": {
+  "unsafe": 4.584254820207317,
+  "worst": 0.9999999971708444,
+  "rejected": 2.3730405897542397
+ },
+ "drift 0.02|base": {
+  "unsafe": 0.3693899081212937,
+  "worst": 0.21710826448691564,
+  "rejected": 2.858066110860567
+ },
+ "drift 0.02|recommended": {
+  "unsafe": 0.004914228690224826,
+  "worst": 0.004841619737993895,
+  "rejected": 2.3730405897542397
+ },
+ "drift 0.05|base": {
+  "unsafe": 6.878106743603696,
+  "worst": 0.9999995335527379,
+  "rejected": 2.858066110860567
+ },
+ "drift 0.05|recommended": {
+  "unsafe": 4.568658611369092,
+  "worst": 0.9848954778341077,
+  "rejected": 2.3730405897542397
+ },
+ "drift 0.1|base": {
+  "unsafe": 17.044700593851605,
+  "worst": 1.0,
+  "rejected": 2.858066110860567
+ },
+ "drift 0.1|recommended": {
+  "unsafe": 11.583707157156338,
+  "worst": 1.0,
+  "rejected": 2.3730405897542397
+ }
+}

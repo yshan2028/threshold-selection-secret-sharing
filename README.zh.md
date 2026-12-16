@@ -26,12 +26,12 @@ python3 scripts/verify_outputs.py       # 从 results/ 重算关键数字，最�
 ```
 
 `verify_outputs.py` 只用标准库。它从保留文件重算表 2 的完成次数和 Wilson 区间、
-逐格 Newcombe 区间（每个种子 45,000 次留出试验）、表 3、表 S1 背后的精确检查，
+逐格 Newcombe 区间（每个种子 45,000 次留出试验）、表 3、表 10 背后的精确检查，
 以及 12 个种子的汇总；另外重算 `results/context_free/` 中的上下文无关对照。
 
 ## 云端试验记录（`runs/`）
 
-`runs/cloud-aws-sydney-20261118-{a,b,c}` 是表 10 的三次云端运行，网络地址已脱敏（见 `runs/REDACTION.md`）。
+`runs/cloud-aws-sydney-20261118-{a,b,c}` 是表 8 的三次云端运行，网络地址已脱敏（见 `runs/REDACTION.md`）。
 
 | 文件 | 内容 |
 |---|---|
@@ -62,21 +62,21 @@ python3 scripts/check_cloud_pilot.py runs/cloud-aws-sydney-20261118-a   # 重算
 
 | 论文条目 | 输出文件 |
 |---|---|
-| Table 2 (selected thresholds and held-out completions) | `results/heldout/seed20260928/context_cells.csv` |
-| Table 3 (exact policy check) | `results/exact_check.txt` |
-| Table 4 (tie-breaking rules) | `supplementary/p1_results.json` |
-| Table 5 (matched completion) | `results/heldout/seed20260928/pooled_nq.csv`; coverage from `results/primary/seed20260928/summary.csv` |
-| Table 6 (context-free baseline) | `results/context_free/` |
-| Table 7 (calibration rules) | `supplementary/revision1/exact_results.json`; first version in `results/operating_characteristics/` |
-| Table 8 (one-factor sensitivity) | `results/sensitivity/seed20260928/` |
-| Table 9 (serial correlation) | `supplementary/revision1/blocks_results.json` |
-| Table 10 (cloud pilot) | `runs/cloud-aws-sydney-20261118-{a,b,c}/` |
-| Table 11 (replayed schedules) | `supplementary/revision1/replay_results.json` |
-| Fig. 2, Fig. 4 | `results/figures/fig1_heldout_completion.*`, `fig2_fixed_minus_tmin.*` |
+| Table 2 (selected thresholds and held-out completions) | `results/heldout/seed20260928/context_cells.csv`；推荐设置见 `supplementary/revision1/recommended_results.json` |
+| Table 3 (exact policy check) | `results/exact_check.txt`; recommended setting in `supplementary/revision1/recommended_results.json` |
+| Table 4 (calibration rules) | `supplementary/revision1/exact_results.json`; first version in `results/operating_characteristics/` |
+| Table 5 (tie-breaking rules) | `supplementary/p1_results.json`; recommended setting in `supplementary/revision1/recommended_results.json` |
+| Table 6 (matched completion) | `results/heldout/seed20260928/pooled_nq.csv`; coverage from `results/primary/seed20260928/summary.csv`; recommended setting in `supplementary/revision1/recommended_results.json` |
+| Table 7 (context-free baseline) | `results/context_free/` |
+| Table 8 (cloud pilot) | `runs/cloud-aws-sydney-20261118-{a,b,c}/` |
+| Table 9 (replayed schedules) | `supplementary/revision1/replay_results.json` |
+| Table 10 (one-factor sensitivity) | `results/sensitivity/seed20260928/` |
+| Table 11 (serial correlation) | `supplementary/revision1/blocks_results.json` |
+| Fig. 2, Fig. 5 | `results/figures/fig1_heldout_completion.*`, `fig2_fixed_minus_tmin.*` |
 | Fig. 6 (within-request correlation) | `supplementary/e2a_exact_results.json`, `supplementary/e2ab_results.json` |
-| Sections 5.2 and 6, exact-model checks | `results/independent_checks.txt` |
-| Section 6.1, second seed | `results/*/seed20261010/`, `results/seed_comparison/` |
-| Section 6.1, twelve further seeds | `results_seeds/summary.csv` (per seed: `results_seeds/seed<N>/`) |
+| Sections 5.2 and 7, exact-model checks | `results/independent_checks.txt` |
+| Section 7.1, second seed | `results/*/seed20261010/`, `results/seed_comparison/` |
+| Section 7.1, twelve further seeds | `results_seeds/summary.csv` (per seed: `results_seeds/seed<N>/`) |
 | Study parameters | constants at the top of `scripts/threshold_rule.py` |
 | Simulation tables in one readable file | `results/tables.md` |
 
@@ -123,6 +123,6 @@ Docker。不用 Docker 时，使用 Python 3.12 和 `requirements-lock.txt` 中�
 
 ## 补充分析（`supplementary/`）
 
-表 4（同分规则比较）、图 6（请求内相关）以及份额生成和重建耗时的脚本与结果在 `supplementary/`；
-表 7（精确检验）、表 9（跨请求相关）、表 11（故障重放）在 `supplementary/revision1/`，
+表 5（同分规则比较）、图 6（请求内相关）以及份额生成和重建耗时的脚本与结果在 `supplementary/`；
+表 4（精确检验）、表 11（跨请求相关）、表 9（故障重放）在 `supplementary/revision1/`，
 说明见 [supplementary/revision1/README.md](supplementary/revision1/README.md)。不需要下载数据集。

@@ -20,7 +20,7 @@ def main():
             kw = {g: kcrit("wilson_split", n, PMIN[g], M) for g in G}
             ke = {g: kcrit("exact_unsplit", n, PMIN[g], M) for g in G}
             kb = {g: kcrit("exact_unsplit", n, PMIN[g], nb) for g in G}
-            hit = {(g, v): [0, 0] for g in G for v in ("std", "adj", "exact", "block")}
+            hit = {(g, v): [0, 0] for g in G for v in ("std", "adj", "exact", "rec", "block", "recblock")}
             for c in range(REPS // CHUNK):
                 rng = np.random.default_rng(np.random.SeedSequence([20261215, 1, n, q, B, c]))
                 r = 1 - (1 - rng.beta(qp * kap, (1 - qp) * kap, (CHUNK, nb))) ** 3
@@ -47,6 +47,8 @@ def main():
                             continue
                         for v, ok in (("std", k >= kw[g]), ("adj", L >= PMIN[g]), ("exact", k >= ke[g]), ("block", first >= kb[g])):
                             sel[g, v][ok] = t
+                            if v in ("exact", "block") and t < n:   # recommended setting: candidates up to n - 1
+                                sel[g, {"exact": "rec", "block": "recblock"}[v]][ok] = t
                 for (g, v), s in sel.items():
                     bad = np.array([False, False] + [P[t] < PMIN[g] for t in range(2, n + 1)])
                     hit[g, v][0] += int(bad[s].sum())
@@ -54,7 +56,7 @@ def main():
             for (g, v), (u, rj) in hit.items():
                 cells.append(dict(n=n, q=q, g=g, v=v, unsafe=u, rej=rj))
         row = dict(B=B, blocks=nb, reps=REPS)
-        for v in ("std", "adj", "exact", "block"):
+        for v in ("std", "adj", "exact", "rec", "block", "recblock"):
             cc = [c for c in cells if c["v"] == v]
             up = [float(beta_dist.ppf(1 - 0.05 / 45, c["unsafe"] + 1, REPS - c["unsafe"])) for c in cc]
             row[v] = dict(unsafe=sum(c["unsafe"] for c in cc) / REPS, max=max(c["unsafe"] for c in cc) / REPS,

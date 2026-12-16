@@ -29,21 +29,21 @@ python3 scripts/verify_outputs.py       # recompute key numbers from results/, e
 `verify_outputs.py` uses only the standard library. From the retained files
 it recomputes the Table 2 counts and Wilson intervals and the per-cell
 Newcombe intervals (45,000 held-out trials per seed), Table 3, the exact
-checks behind Table 8 and the twelve-seed summary.
-It also recomputes the context-free comparison (Table 6) in `results/context_free/`.
+checks behind Table 10 and the twelve-seed summary.
+It also recomputes the context-free comparison (Table 7) in `results/context_free/`.
 
 ## Supplementary analyses (`supplementary/`)
 
-Scripts and outputs behind the tie-breaking comparison (Table 4), the
+Scripts and outputs behind the tie-breaking comparison (Table 5), the
 within-request correlation results (Fig. 6) and the sharing and reconstruction
-times in the Discussion. The exact tests (Table 7), the serial-correlation study
-(Table 9) and the schedule replay (Table 11) are in
+times in the Discussion. The exact tests (Table 4), the serial-correlation study
+(Table 11) and the schedule replay (Table 9) are in
 [`supplementary/revision1/`](supplementary/revision1/README.md). They read the retained
 files in `results/` and reuse `scripts/`; no dataset download is needed.
 
 | Paper item | Script | Output |
 |---|---|---|
-| Table 4, collusion probabilities | `p1_variants.py` | `p1_results.json` |
+| Table 5, collusion probabilities | `p1_variants.py` | `p1_results.json` |
 | Fig. 6 and its text (exact) | `e2a_exact.py` | `e2a_exact_results.json` |
 | Fig. 6 Monte Carlo check | `run_e2ab.py` (NumPy) | `e2ab_results.json`, `run_e2ab.log` |
 | Runtime per decision, sharing, reconstruction | `run_timing.py OUT.json` | `timing_results.json` |
@@ -64,7 +64,7 @@ python3 run_timing.py timing.json
 
 ## Cloud pilot records (`runs/`)
 
-`runs/cloud-aws-sydney-20261118-{a,b,c}` are the three cloud runs of Table 10.
+`runs/cloud-aws-sydney-20261118-{a,b,c}` are the three cloud runs of Table 8.
 Network addresses were redacted (`runs/REDACTION.md`).
 
 | File | Content |
@@ -111,21 +111,21 @@ Base seeds are 20260928 (primary), 20261010 (second), and those in
 
 | Paper item | Output file |
 |---|---|
-| Table 2 (selected thresholds and held-out completions) | `results/heldout/seed20260928/context_cells.csv` |
-| Table 3 (exact policy check) | `results/exact_check.txt` |
-| Table 4 (tie-breaking rules) | `supplementary/p1_results.json` |
-| Table 5 (matched completion) | `results/heldout/seed20260928/pooled_nq.csv`; coverage from `results/primary/seed20260928/summary.csv` |
-| Table 6 (context-free baseline) | `results/context_free/` |
-| Table 7 (calibration rules) | `supplementary/revision1/exact_results.json`; first version in `results/operating_characteristics/` |
-| Table 8 (one-factor sensitivity) | `results/sensitivity/seed20260928/` |
-| Table 9 (serial correlation) | `supplementary/revision1/blocks_results.json` |
-| Table 10 (cloud pilot) | `runs/cloud-aws-sydney-20261118-{a,b,c}/` |
-| Table 11 (replayed schedules) | `supplementary/revision1/replay_results.json` |
-| Fig. 2, Fig. 4 | `results/figures/fig1_heldout_completion.*`, `fig2_fixed_minus_tmin.*` |
+| Table 2 (selected thresholds and held-out completions) | `results/heldout/seed20260928/context_cells.csv`; recommended setting in `supplementary/revision1/recommended_results.json` |
+| Table 3 (exact policy check) | `results/exact_check.txt`; recommended setting in `supplementary/revision1/recommended_results.json` |
+| Table 4 (calibration rules) | `supplementary/revision1/exact_results.json`; first version in `results/operating_characteristics/` |
+| Table 5 (tie-breaking rules) | `supplementary/p1_results.json`; recommended setting in `supplementary/revision1/recommended_results.json` |
+| Table 6 (matched completion) | `results/heldout/seed20260928/pooled_nq.csv`; coverage from `results/primary/seed20260928/summary.csv`; recommended setting in `supplementary/revision1/recommended_results.json` |
+| Table 7 (context-free baseline) | `results/context_free/` |
+| Table 8 (cloud pilot) | `runs/cloud-aws-sydney-20261118-{a,b,c}/` |
+| Table 9 (replayed schedules) | `supplementary/revision1/replay_results.json` |
+| Table 10 (one-factor sensitivity) | `results/sensitivity/seed20260928/` |
+| Table 11 (serial correlation) | `supplementary/revision1/blocks_results.json` |
+| Fig. 2, Fig. 5 | `results/figures/fig1_heldout_completion.*`, `fig2_fixed_minus_tmin.*` |
 | Fig. 6 (within-request correlation) | `supplementary/e2a_exact_results.json`, `supplementary/e2ab_results.json` |
-| Sections 5.2 and 6, exact-model checks | `results/independent_checks.txt` |
-| Section 6.1, second seed | `results/*/seed20261010/`, `results/seed_comparison/` |
-| Section 6.1, twelve further seeds | `results_seeds/summary.csv` (per seed: `results_seeds/seed<N>/`) |
+| Sections 5.2 and 7, exact-model checks | `results/independent_checks.txt` |
+| Section 7.1, second seed | `results/*/seed20261010/`, `results/seed_comparison/` |
+| Section 7.1, twelve further seeds | `results_seeds/summary.csv` (per seed: `results_seeds/seed<N>/`) |
 | Study parameters | constants at the top of `scripts/threshold_rule.py` |
 | Simulation tables in one readable file | `results/tables.md` |
 
@@ -143,7 +143,7 @@ FIG_FONT="Times New Roman" FONT_DIR=<folder> python3 scripts/figures.py --output
 ```
 data/            get_data.sh and manifest.json (source, checksums, date window)
 scripts/         threshold_rule.py (shared code) and one script per step
-supplementary/   added analyses; revision1/ holds Tables 7, 9 and 11
+supplementary/   added analyses; revision1/ holds Tables 4, 9 and 11
 runs/            cloud pilot and local run records
 tests/           unit and known-answer tests
 results/         retained outputs for the two main seeds
