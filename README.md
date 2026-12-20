@@ -40,6 +40,7 @@ python3 scripts/verify_outputs.py       # recompute key numbers from results/, e
 | Table 9 | `supplementary/revision1/replay.py` | `supplementary/revision1/replay_results.json` |
 | Table 10 | `scripts/sensitivity.py` | `results/sensitivity/seed20260928/` |
 | Table 11 | `supplementary/revision1/blocks.py` | `supplementary/revision1/blocks_results.json` |
+| Algorithm 1 (recommended setting) | `scripts/recommended_rule.py`; test in `tests/test_recommended_rule.py` | reproduces the stored decisions in `supplementary/revision1/recommended_results.json` |
 | Fig. 2 | `scripts/figures.py` | `results/figures/fig1_heldout_completion.*` |
 | Fig. 3 | `scripts/exact_check.py` | `results/exact_check.txt` |
 | Fig. 4 | `scripts/operating_characteristics.py`, `supplementary/revision1/replay_recommended.py` | `results/operating_characteristics/boundary_stress.csv`, `supplementary/revision1/replay_recommended_results.json` |
@@ -52,6 +53,17 @@ The analyses in `supplementary/` read the retained files in `results/` and
 need no dataset download; their run steps are in
 [`supplementary/revision1/README.md`](supplementary/revision1/README.md).
 All parameters and seed formulas are at the top of `scripts/threshold_rule.py`.
+
+## Names in the code
+
+| Paper | Code |
+|---|---|
+| Base setting (split Wilson bound, t ≤ n) | `reference` in `supplementary/revision1/`; `decision_for_context` in `scripts/threshold_rule.py` |
+| Recommended setting (unsplit exact test, t ≤ n − 1) | `recommended`; `select_threshold` in `scripts/recommended_rule.py` |
+| No cap (unsplit exact test, t ≤ n) | `unsplit only`, `max F, unsplit exact` |
+| Tie-breaking rules (Table 5) | `supplementary/p1_variants.py` |
+| Within-request correlation (Fig. 5): exact model, Monte Carlo check | `supplementary/e2a_exact.py`, `supplementary/run_e2ab.py` |
+| Low, middle, high groups | `low`, `middle`, `high` |
 
 ## Main claims and how to check them
 
@@ -72,8 +84,10 @@ one intensity level; text files must match exactly
 ([docs/reproduction.md](docs/reproduction.md)). All random draws use fixed
 seeds, so a rerun with the pinned versions gives the same numbers, not just
 close ones. On 20 December 2026 every script in `supplementary/` was rerun
-(Python 3.12, NumPy 1.26.4, SciPy 1.14.1, x86_64 Linux) and matched the
-stored outputs exactly, except fields that record run time or machine name.
+with Python 3.12 on x86_64 Linux, once with the package versions of the
+Docker image (`requirements-lock.txt`) and once with NumPy 1.26.4 and SciPy
+1.14.1. Both matched the stored outputs exactly, except fields that record run
+time or machine name. One environment is therefore enough for the whole paper.
 The cloud runs cannot be repeated exactly because network timing differs;
 the checker recomputes every decision and outcome from the stored records.
 
@@ -114,7 +128,7 @@ steps are in [cloud/README.md](cloud/README.md).
 ## Layout
 
 ```
-scripts/         threshold_rule.py (shared code) and one script per step
+scripts/         threshold_rule.py (shared code, base setting), recommended_rule.py (Algorithm 1) and one script per step
 supplementary/   analyses added after the first runs; revision1/ holds the revision analyses
 results/         retained outputs for the two main seeds
 results_seeds/   retained outputs for the twelve further seeds

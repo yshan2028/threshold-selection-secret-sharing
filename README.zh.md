@@ -38,6 +38,7 @@ python3 scripts/verify_outputs.py       # 从 results/ 重新计算关键数字�
 | 表 9 | `supplementary/revision1/replay.py` | `supplementary/revision1/replay_results.json` |
 | 表 10 | `scripts/sensitivity.py` | `results/sensitivity/seed20260928/` |
 | 表 11 | `supplementary/revision1/blocks.py` | `supplementary/revision1/blocks_results.json` |
+| 算法 1（推荐设置） | `scripts/recommended_rule.py`；测试见 `tests/test_recommended_rule.py` | 重现 `supplementary/revision1/recommended_results.json` 中保存的决策 |
 | 图 2 | `scripts/figures.py` | `results/figures/fig1_heldout_completion.*` |
 | 图 3 | `scripts/exact_check.py` | `results/exact_check.txt` |
 | 图 4 | `scripts/operating_characteristics.py`、`supplementary/revision1/replay_recommended.py` | `results/operating_characteristics/boundary_stress.csv`、`supplementary/revision1/replay_recommended_results.json` |
@@ -49,6 +50,17 @@ python3 scripts/verify_outputs.py       # 从 results/ 重新计算关键数字�
 `supplementary/` 中的分析只读取 `results/` 里保留的文件，不需要下载数据集；运行步骤见
 [`supplementary/revision1/README.md`](supplementary/revision1/README.md)。
 全部参数和种子公式在 `scripts/threshold_rule.py` 开头。
+
+## 代码中的名称
+
+| 论文 | 代码 |
+|---|---|
+| 基础设置（拆分的 Wilson 下界，t ≤ n） | `supplementary/revision1/` 中的 `reference`；`scripts/threshold_rule.py` 中的 `decision_for_context` |
+| 推荐设置（不拆分的精确检验，t ≤ n − 1） | `recommended`；`scripts/recommended_rule.py` 中的 `select_threshold` |
+| 不加上限（不拆分的精确检验，t ≤ n） | `unsplit only`、`max F, unsplit exact` |
+| 平局规则（表 5） | `supplementary/p1_variants.py` |
+| 请求内相关（图 5）：精确模型、蒙特卡洛核对 | `supplementary/e2a_exact.py`、`supplementary/run_e2ab.py` |
+| 低、中、高三组 | `low`、`middle`、`high` |
 
 ## 主要结论及核对方法
 
@@ -63,7 +75,7 @@ python3 scripts/verify_outputs.py       # 从 results/ 重新计算关键数字�
 | 另外 12 个种子的 502 次选择没有一次违反要求（7.1 节） | `results_seeds/summary.csv` | `reproduce_seeds.sh` |
 | 请求内相关和跨请求相关下的结果（7.3 和 7.5 节） | 图 5、表 11 | `e2a_exact.py`、`run_e2ab.py`、`blocks.py` |
 
-**怎样算一致。** `reproduce.sh` 要求 CSV 或 JSON 数值的相对差不超过 1e-12，PNG 每个像素相差不超过一个灰度级，文本文件必须完全相同（见 [docs/reproduction.md](docs/reproduction.md)）。所有随机抽样都用固定种子，所以用锁定版本重跑得到的是相同的数字，而不只是接近。2026 年 12 月 20 日在 x86_64 Linux（Python 3.12、NumPy 1.26.4、SciPy 1.14.1）上重跑了 `supplementary/` 中的全部脚本，除记录运行时间和机器名的字段外，与保存的输出完全一致。云端运行因网络时延不同无法完全重复，核对程序会从保存的记录重新计算每个决策和结果。
+**怎样算一致。** `reproduce.sh` 要求 CSV 或 JSON 数值的相对差不超过 1e-12，PNG 每个像素相差不超过一个灰度级，文本文件必须完全相同（见 [docs/reproduction.md](docs/reproduction.md)）。所有随机抽样都用固定种子，所以用锁定版本重跑得到的是相同的数字，而不只是接近。2026 年 12 月 20 日在 x86_64 Linux、Python 3.12 上重跑了 `supplementary/` 中的全部脚本：一次用 Docker 镜像的软件版本（`requirements-lock.txt`），一次用 NumPy 1.26.4 和 SciPy 1.14.1。两次都与保存的输出完全一致（记录运行时间和机器名的字段除外），所以整篇论文只需要一套环境。云端运行因网络时延不同无法完全重复，核对程序会从保存的记录重新计算每个决策和结果。
 
 ## 运行时间和硬件
 
@@ -93,7 +105,7 @@ python3 scripts/check_cloud_pilot.py runs/cloud-aws-sydney-20261118-a
 ## 目录结构
 
 ```
-scripts/         threshold_rule.py（公共代码）和每一步的脚本
+scripts/         threshold_rule.py（公共代码、基础设置）、recommended_rule.py（算法 1）和每一步的脚本
 supplementary/   首轮之后增加的分析；revision1/ 为修改稿新增分析
 results/         两个主种子的保留输出
 results_seeds/   另外 12 个种子的保留输出

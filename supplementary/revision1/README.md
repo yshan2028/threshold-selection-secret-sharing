@@ -23,7 +23,7 @@ No dataset download is needed.
 ```sh
 cd supplementary/revision1
 mkdir -p tcp_runs && tar xJf tcp_runs.tar.xz -C tcp_runs   # used by the replay check
-P="uv run --no-project --python 3.12 --with numpy==1.26.4 --with scipy==1.14.1 python"
+P=python3   # Python 3.12 with the packages in ../../requirements-lock.txt, as in the Docker image
 $P exact_analyses.py
 $P recommended.py     # also reproduces the base setting's entries of Table 8
 $P robustness.py
@@ -32,6 +32,11 @@ $P replay.py          # about 5 minutes
 $P replay_recommended.py
 python3 ../../scripts/check_local_nodes.py tcp_runs/seed-202612151
 ```
+
+The same environment as the main study is enough. With the packages in
+`requirements-lock.txt` (NumPy 2.3.4, SciPy 1.18.1) and with the versions of
+the recorded runs (NumPy 1.26.4, SciPy 1.14.1), every output matches the
+stored files exactly, apart from run times.
 
 ## Random streams
 
