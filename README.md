@@ -35,7 +35,7 @@ It also recomputes the context-free comparison (Table 7) in `results/context_fre
 ## Supplementary analyses (`supplementary/`)
 
 Scripts and outputs behind the tie-breaking comparison (Table 5), the
-within-request correlation results (Fig. 6) and the sharing and reconstruction
+within-request correlation results (Fig. 5) and the sharing and reconstruction
 times in the Discussion. The exact tests (Table 4), the serial-correlation study
 (Table 11) and the schedule replay (Table 9) are in
 [`supplementary/revision1/`](supplementary/revision1/README.md). They read the retained
@@ -44,8 +44,8 @@ files in `results/` and reuse `scripts/`; no dataset download is needed.
 | Paper item | Script | Output |
 |---|---|---|
 | Table 5, collusion probabilities | `p1_variants.py` | `p1_results.json` |
-| Fig. 6 and its text (exact) | `e2a_exact.py` | `e2a_exact_results.json` |
-| Fig. 6 Monte Carlo check | `run_e2ab.py` (NumPy) | `e2ab_results.json`, `run_e2ab.log` |
+| Fig. 5 and its text (exact) | `e2a_exact.py` | `e2a_exact_results.json` |
+| Fig. 5 Monte Carlo check | `run_e2ab.py` (NumPy) | `e2ab_results.json`, `run_e2ab.log` |
 | Runtime per decision, sharing, reconstruction | `run_timing.py OUT.json` | `timing_results.json` |
 
 The recorded runs used Python 3.12 on arm64 (NumPy 1.26.4 for `run_e2ab.py`),
@@ -121,8 +121,8 @@ Base seeds are 20260928 (primary), 20261010 (second), and those in
 | Table 9 (replayed schedules) | `supplementary/revision1/replay_results.json` |
 | Table 10 (one-factor sensitivity) | `results/sensitivity/seed20260928/` |
 | Table 11 (serial correlation) | `supplementary/revision1/blocks_results.json` |
-| Fig. 2, Fig. 5 | `results/figures/fig1_heldout_completion.*`, `fig2_fixed_minus_tmin.*` |
-| Fig. 6 (within-request correlation) | `supplementary/e2a_exact_results.json`, `supplementary/e2ab_results.json` |
+| Fig. 2 | `results/figures/fig1_heldout_completion.*` (`fig2_fixed_minus_tmin.*` is no longer used in the paper) |
+| Fig. 5 (within-request correlation) | `supplementary/e2a_exact_results.json`, `supplementary/e2ab_results.json` |
 | Sections 5.2 and 7, exact-model checks | `results/independent_checks.txt` |
 | Section 7.1, second seed | `results/*/seed20261010/`, `results/seed_comparison/` |
 | Section 7.1, twelve further seeds | `results_seeds/summary.csv` (per seed: `results_seeds/seed<N>/`) |
