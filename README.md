@@ -53,6 +53,45 @@ need no dataset download; their run steps are in
 [`supplementary/revision1/README.md`](supplementary/revision1/README.md).
 All parameters and seed formulas are at the top of `scripts/threshold_rule.py`.
 
+## Main claims and how to check them
+
+| Claim in the paper | Evidence | How to check |
+|---|---|---|
+| The rule returns a threshold in 42 of 45 cells, and every returned threshold meets both requirements (Sections 5.1, 5.2) | Tables 2 and 3 | `reproduce.sh`; or `verify_outputs.py` from the stored files |
+| Exact testing lowers expected refusals from 2.86 to 2.37 per grid (Section 5.3) | Table 4 | `exact_analyses.py`, `recommended.py` |
+| The recommended setting keeps missed deadlines at q = 80% at or below 1.03% (Section 5.5) | Table 6 | `recommended.py` |
+| Choosing by group raises coverage by 13.56 points over the context-free baseline (Section 5.6) | Table 7 | `reproduce.sh` (`context_free_baseline.py`) |
+| Thresholds, refusals and completions were identical across the three AWS runs (Section 6.1) | Table 8 | `check_cloud_pilot.py` on each run |
+| The recommended setting completes at least 91.9% of accepted requests in every replayed scenario except a tenfold omission rise (Section 6.2) | Table 9 | `replay.py` |
+| No requirement violation across 502 selections from 12 further seeds (Section 7.1) | `results_seeds/summary.csv` | `reproduce_seeds.sh` |
+| Results under correlated responses and serial correlation (Sections 7.3 to 7.5) | Fig. 5, Table 11 | `e2a_exact.py`, `run_e2ab.py`, `blocks.py` |
+
+**What counts as a match.** `reproduce.sh` accepts a CSV or JSON value if it
+differs by at most 1e-12 (relative) and a PNG pixel if it differs by at most
+one intensity level; text files must match exactly
+([docs/reproduction.md](docs/reproduction.md)). All random draws use fixed
+seeds, so a rerun with the pinned versions gives the same numbers, not just
+close ones. On 20 December 2026 every script in `supplementary/` was rerun
+(Python 3.12, NumPy 1.26.4, SciPy 1.14.1, x86_64 Linux) and matched the
+stored outputs exactly, except fields that record run time or machine name.
+The cloud runs cannot be repeated exactly because network timing differs;
+the checker recomputes every decision and outcome from the stored records.
+
+## Run time and hardware
+
+No GPU is needed. Measured times:
+
+| Step | Time | Machine |
+|---|---|---|
+| `tests/` and `verify_outputs.py` (quick check, no dataset) | a few seconds | any |
+| `check_cloud_pilot.py`, one run | under 1 s | any |
+| `reproduce.sh` (Tables 2, 3, 6, 7, 10; Figs. 2 and 3) | about 3 min, plus about 1.5 min to build the image once | 12-core arm64, 16 GB, Docker |
+| `reproduce_seeds.sh` (12 further seeds) | about 17 min | same |
+| `supplementary/revision1/replay.py` (Table 9) | about 3.5 min | 4-core x86_64, 16 GB |
+| `supplementary/revision1/blocks.py` (Table 11) | about 75 s | same |
+| `supplementary/run_e2ab.py` (Fig. 5 Monte Carlo check) | about 35 s | same |
+| each other script in `supplementary/` | under 10 s | same |
+
 ## Cloud pilot records
 
 `runs/cloud-aws-sydney-20261118-{a,b,c}` hold the three AWS runs of Table 8.

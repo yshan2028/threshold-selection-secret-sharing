@@ -50,6 +50,36 @@ python3 scripts/verify_outputs.py       # 从 results/ 重新计算关键数字�
 [`supplementary/revision1/README.md`](supplementary/revision1/README.md)。
 全部参数和种子公式在 `scripts/threshold_rule.py` 开头。
 
+## 主要结论及核对方法
+
+| 论文结论 | 证据 | 核对方法 |
+|---|---|---|
+| 45 个单元中 42 个返回门限，且每个返回的门限都满足两项要求（5.1、5.2 节） | 表 2、表 3 | `reproduce.sh`；或用 `verify_outputs.py` 从保存文件重算 |
+| 精确检验把期望拒绝数从 2.86 降到 2.37（5.3 节） | 表 4 | `exact_analyses.py`、`recommended.py` |
+| 推荐设置在 q = 80% 时错过截止时间的比例不超过 1.03%（5.5 节） | 表 6 | `recommended.py` |
+| 按组选择比无上下文基线覆盖率高 13.56 个百分点（5.6 节） | 表 7 | `reproduce.sh`（`context_free_baseline.py`） |
+| 三次 AWS 运行的门限、拒绝和完成情况完全相同（6.1 节） | 表 8 | 对每次运行执行 `check_cloud_pilot.py` |
+| 除遗漏率升高十倍的情形外，推荐设置在每个重放场景下完成至少 91.9% 的已接受请求（6.2 节） | 表 9 | `replay.py` |
+| 另外 12 个种子的 502 次选择没有一次违反要求（7.1 节） | `results_seeds/summary.csv` | `reproduce_seeds.sh` |
+| 请求内相关和跨请求相关下的结果（7.3 至 7.5 节） | 图 5、表 11 | `e2a_exact.py`、`run_e2ab.py`、`blocks.py` |
+
+**怎样算一致。** `reproduce.sh` 要求 CSV 或 JSON 数值的相对差不超过 1e-12，PNG 每个像素相差不超过一个灰度级，文本文件必须完全相同（见 [docs/reproduction.md](docs/reproduction.md)）。所有随机抽样都用固定种子，所以用锁定版本重跑得到的是相同的数字，而不只是接近。2026 年 12 月 20 日在 x86_64 Linux（Python 3.12、NumPy 1.26.4、SciPy 1.14.1）上重跑了 `supplementary/` 中的全部脚本，除记录运行时间和机器名的字段外，与保存的输出完全一致。云端运行因网络时延不同无法完全重复，核对程序会从保存的记录重新计算每个决策和结果。
+
+## 运行时间和硬件
+
+不需要 GPU。实测时间：
+
+| 步骤 | 时间 | 机器 |
+|---|---|---|
+| `tests/` 和 `verify_outputs.py`（快速检查，不需数据集） | 几秒 | 任意 |
+| `check_cloud_pilot.py`，一次运行 | 不到 1 秒 | 任意 |
+| `reproduce.sh`（表 2、3、6、7、10；图 2、3） | 约 3 分钟，另需一次约 1.5 分钟构建镜像 | 12 核 arm64，16 GB，Docker |
+| `reproduce_seeds.sh`（另外 12 个种子） | 约 17 分钟 | 同上 |
+| `supplementary/revision1/replay.py`（表 9） | 约 3.5 分钟 | 4 核 x86_64，16 GB |
+| `supplementary/revision1/blocks.py`（表 11） | 约 75 秒 | 同上 |
+| `supplementary/run_e2ab.py`（图 5 蒙特卡洛核对） | 约 35 秒 | 同上 |
+| `supplementary/` 中其他每个脚本 | 不到 10 秒 | 同上 |
+
 ## 云端试验记录
 
 `runs/cloud-aws-sydney-20261118-{a,b,c}` 是表 8 的三次 AWS 运行。公网 IP 已替换为文档专用地址（见 `runs/REDACTION.md`）。从记录重新计算每个决策和结果：
