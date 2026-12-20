@@ -44,3 +44,8 @@ python3 ../../scripts/check_local_nodes.py tcp_runs/seed-202612151
 | TCP runs | base seeds 202612151 to 202612160; each custodian fault is seeded by a hash of (base seed, request, custodian) |
 
 Runtimes in `exact_results.json` depend on the machine.
+
+The `git_head` value `5ab6539` in the `provenance.json` of each TCP run names
+the code version used for these runs. The repository history was later
+re-authored, so the same code is now commit `0bcbd0f`. The checker compares
+the SHA-256 of each file, not the commit name, so the check is unaffected.
