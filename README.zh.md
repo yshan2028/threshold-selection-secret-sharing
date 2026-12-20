@@ -72,8 +72,8 @@ python3 scripts/check_cloud_pilot.py runs/cloud-aws-sydney-20261118-a   # 重算
 | Table 9 (replayed schedules) | `supplementary/revision1/replay_results.json` |
 | Table 10 (one-factor sensitivity) | `results/sensitivity/seed20260928/` |
 | Table 11 (serial correlation) | `supplementary/revision1/blocks_results.json` |
-| Fig. 2, Fig. 5 | `results/figures/fig1_heldout_completion.*`, `fig2_fixed_minus_tmin.*` |
-| Fig. 6 (within-request correlation) | `supplementary/e2a_exact_results.json`, `supplementary/e2ab_results.json` |
+| Fig. 2 | `results/figures/fig1_heldout_completion.*`（`fig2_fixed_minus_tmin.*` 已不用于论文） |
+| Fig. 5 (within-request correlation) | `supplementary/e2a_exact_results.json`, `supplementary/e2ab_results.json` |
 | Sections 5.2 and 7, exact-model checks | `results/independent_checks.txt` |
 | Section 7.1, second seed | `results/*/seed20261010/`, `results/seed_comparison/` |
 | Section 7.1, twelve further seeds | `results_seeds/summary.csv` (per seed: `results_seeds/seed<N>/`) |
