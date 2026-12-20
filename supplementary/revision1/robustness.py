@@ -1,7 +1,7 @@
 """Base and recommended settings under within-request correlation and drift in q. Exact calculation,
 no random draws. Writes robustness_results.json."""
 import json
-from common import *
+from common import G, HERE, NS, PMIN, QS, binom, completion, kcrit, oc, rate
 import e2a_exact as e2a
 
 SET = {"base": ("wilson_split", 0), "recommended": ("exact_unsplit", 1)}
@@ -15,9 +15,12 @@ def totals(cal, use, name):
     for n, q in GRID:
         for g in G:
             tm = oc.t_min_int(g, n)
-            reach = {t: float(binom.sf(K[n, g, rule] - 1, 1000, cal[n, q][t])) for t in range(tm, n - cut + 1)}
+            reach = {t: float(binom.sf(K[n, g, rule] - 1, 1000, cal[n, q][t]))
+                     for t in range(tm, n - cut + 1)}
             u = sum(reach[t] - reach.get(t + 1, 0.0) for t in reach if use[n, q][t] < PMIN[g])
-            unsafe += u; worst = max(worst, u); rej += 1 - reach[tm]
+            unsafe += u
+            worst = max(worst, u)
+            rej += 1 - reach[tm]
     return dict(unsafe=unsafe, worst=worst, rejected=rej)
 
 
@@ -33,4 +36,5 @@ for d in (0.02, 0.05, 0.10):
     for s in SET:
         out[f"drift {d}|{s}"] = totals(ind, low, s)
 (HERE / "robustness_results.json").write_text(json.dumps(out, indent=1))
-for k, v in out.items(): print(k, {a: round(b, 4) for a, b in v.items()})
+for k, v in out.items():
+    print(k, {a: round(b, 4) for a, b in v.items()})

@@ -2,7 +2,7 @@
 import json
 from statistics import NormalDist
 
-from common import *
+from common import ALPHA, G, HERE, NS, PMIN, QS, beta_dist, kcrit, np, oc
 import e2a_exact as e2a
 
 M, REPS, RHO, CHUNK = 1000, 20000, 0.10, 4000
@@ -40,14 +40,19 @@ def main():
                         den = msb + (B - 1) * msw
                         icc = np.where(den > 0, np.maximum(0, (msb - msw) / np.where(den > 0, den, 1)), 0)
                         me = M / (1 + (B - 1) * icc)
-                    L = (ph + z * z / (2 * me) - z * np.sqrt(ph * (1 - ph) / me + z * z / (4 * me * me))) / (1 + z * z / me)
+                    # Wilson lower bound with the effective sample size me
+                    L = ((ph + z * z / (2 * me) - z * np.sqrt(ph * (1 - ph) / me + z * z / (4 * me * me)))
+                         / (1 + z * z / me))
                     first = y[:, :, 0].sum(1)
                     for g in G:
                         if t < oc.t_min_int(g, n):
                             continue
-                        for v, ok in (("std", k >= kw[g]), ("adj", L >= PMIN[g]), ("exact", k >= ke[g]), ("block", first >= kb[g])):
+                        tests = (("std", k >= kw[g]), ("adj", L >= PMIN[g]),
+                                 ("exact", k >= ke[g]), ("block", first >= kb[g]))
+                        for v, ok in tests:
                             sel[g, v][ok] = t
-                            if v in ("exact", "block") and t < n:   # recommended setting: candidates up to n - 1
+                            # recommended setting: candidates up to n - 1
+                            if v in ("exact", "block") and t < n:
                                 sel[g, {"exact": "rec", "block": "recblock"}[v]][ok] = t
                 for (g, v), s in sel.items():
                     bad = np.array([False, False] + [P[t] < PMIN[g] for t in range(2, n + 1)])
@@ -61,7 +66,8 @@ def main():
             up = [float(beta_dist.ppf(1 - 0.05 / 45, c["unsafe"] + 1, REPS - c["unsafe"])) for c in cc]
             row[v] = dict(unsafe=sum(c["unsafe"] for c in cc) / REPS, max=max(c["unsafe"] for c in cc) / REPS,
                           max_upper=max(up), rej=sum(c["rej"] for c in cc) / REPS,
-                          est_above=sum(c["unsafe"] / REPS > .05 for c in cc), upper_above=sum(u > .05 for u in up),
+                          est_above=sum(c["unsafe"] / REPS > .05 for c in cc),
+                          upper_above=sum(u > .05 for u in up),
                           worst=max(cc, key=lambda c: c["unsafe"]))
         print(json.dumps(row), flush=True)
         res.append(row)

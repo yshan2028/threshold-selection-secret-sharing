@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 from scipy.stats import beta as beta_dist, binom
-from scipy.special import betaln, betaincc, gammaln
+from scipy.special import betaln, betaincc
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
@@ -16,6 +16,8 @@ import threshold_rule as tr  # noqa: E402
 
 NS, QS, G = (5, 7, 9, 11, 15), (60, 80, 95), ("low", "middle", "high")
 PMIN = {"low": 0.80, "middle": 0.90, "high": 0.95}
+# purchase records per value group; weights for pooled calibration and coverage
+RECORDS = {"low": 98851, "middle": 96649, "high": 92781}
 ALPHA = 0.05
 
 

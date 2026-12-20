@@ -2,7 +2,7 @@
 import json
 import sys
 
-from common import *
+from common import G, HERE, PMIN, REPO, completion, kcrit, np, oc
 import local_nodes_comparators as tt
 from exact_analyses import MAPS, avail_weights, optimizer
 
@@ -21,12 +21,21 @@ def validate():
     for run in runs:
         load = lambda f: [json.loads(x) for x in open(run / f)]
         plan = {p["request"]: p for p in load("plan.jsonl")}
-        down = lambda p: p["scenario"] == "process_restart" and p["phase"] == "heldout" and 8 <= p["index"] < 12
-        ok = lambda p, i: p["faults"][str(i)]["kind"] == "ok" and p["faults"][str(i)]["delay_ms"] <= DEADLINE and not (i == 1 and down(p))
+
+        def down(p):   # custodian 1 is stopped for held-out requests 8 to 11 of the restart scenario
+            return p["scenario"] == "process_restart" and p["phase"] == "heldout" and 8 <= p["index"] < 12
+
+        def ok(p, i):
+            f = p["faults"][str(i)]
+            return f["kind"] == "ok" and f["delay_ms"] <= DEADLINE and not (i == 1 and down(p))
+
         ev = load("node_events.jsonl")
         wrong = sum(e["valid"] != ok(plan[e["request"]], e["node"]) for e in ev)
         oc_ = load("outcomes.jsonl")
-        w2 = sum(bool(o["completed"]) != (o["threshold"] is not None and sum(ok(plan[o["request"]], i) for i in range(1, 6)) >= o["threshold"]) for o in oc_)
+        predicted = [o["threshold"] is not None
+                     and sum(ok(plan[o["request"]], i) for i in range(1, 6)) >= o["threshold"]
+                     for o in oc_]
+        w2 = sum(bool(o["completed"]) != p for o, p in zip(oc_, predicted))
         out[run.name] = dict(events=len(ev), status_mismatch=wrong, outcomes=len(oc_), outcome_mismatch=w2)
     return out
 
@@ -114,7 +123,8 @@ def run():
                 sel[f"optimizer, map {mp}"] = np.array([f(round(float(a), 4)) for a in ah])
                 for w4 in (.45, .70):
                     lo = {}
-                    f4 = lambda a: lo.setdefault(a, optimizer(N, TMIN[g], rho, a, weights=avail_weights(w4), high=g == "high")[0])
+                    f4 = lambda a: lo.setdefault(
+                        a, optimizer(N, TMIN[g], rho, a, weights=avail_weights(w4), high=g == "high")[0])
                     sel[f"optimizer, map {mp}, w4={w4}"] = np.array([f4(round(float(a), 4)) for a in ah])
             ref = None
             br = np.random.default_rng(np.random.SeedSequence([20261215, 3, c, gi]))
@@ -150,8 +160,12 @@ if __name__ == "__main__":
     if "--validate-only" in sys.argv:
         sys.exit()
     r = run()
-    (HERE / "replay_results.json").write_text(json.dumps(dict(validation=v, omission_by_t=paired_omission(), schedules=S, results=r), indent=1))
+    saved = dict(validation=v, omission_by_t=paired_omission(), schedules=S, results=r)
+    (HERE / "replay_results.json").write_text(json.dumps(saved, indent=1))
     fm = lambda x: "--" if x is None else f"{100*x:.1f}"
     for k, x in r.items():
         if "w4" in k: continue
-        print(f"{k:58s} acc {fm(x['accept'])} off {fm(x['offered'])} acc'd {fm(x['accepted'])} {[fm(i) for i in x['accepted_ci']] if x['accepted_ci'] else ''} t {x['mean_t'] and round(x['mean_t'],2)} full {fm(x['full'])} pair {fm(x.get('paired'))} below {fm(x.get('admitted_below_target'))}")
+        ci = [fm(i) for i in x["accepted_ci"]] if x["accepted_ci"] else ""
+        print(f"{k:58s} acc {fm(x['accept'])} off {fm(x['offered'])} acc'd {fm(x['accepted'])} {ci}"
+              f" t {x['mean_t'] and round(x['mean_t'], 2)} full {fm(x['full'])}"
+              f" pair {fm(x.get('paired'))} below {fm(x.get('admitted_below_target'))}")

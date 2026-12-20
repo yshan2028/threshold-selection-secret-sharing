@@ -4,7 +4,8 @@ import statistics
 import time
 from itertools import product
 
-from common import *
+from common import (G, HERE, NS, PMIN, QS, RECORDS, REPO, RULES, binom, completion, kcrit, math, oc,
+                    rate, tr)
 import e2a_exact as e2a
 import local_nodes_comparators as tt
 
@@ -51,12 +52,13 @@ def part_a():
         res[rule] = total(rows)
     k = primary_counts()
     base = {(n, q, g): choose(k[n, q], n, g, "wilson_split") for n in NS for q in QS for g in G}
-    wl = {"low": 98851, "middle": 96649, "high": 92781}
+    wl = RECORDS
     prim = {}
     for rule in RULES:
         d = {c: choose(k[c[0], c[1]], c[0], c[2], rule) for c in base}
         bad = [c for c, t in d.items() if t and completion(c[0], rate(c[1]))[t] < PMIN[c[2]]]
-        orc = {c: oc.oracle_threshold(completion(c[0], rate(c[1])), oc.t_min_int(c[2], c[0]), PMIN[c[2]]) for c in d}
+        orc = {c: oc.oracle_threshold(completion(c[0], rate(c[1])), oc.t_min_int(c[2], c[0]), PMIN[c[2]])
+               for c in d}
         prim[rule] = dict(selected=sum(t is not None for t in d.values()), unsafe=len(bad),
                           equals_oracle=sum(d[c] == orc[c] for c in d),
                           changed=[[*c, base[c], d[c]] for c in d if d[c] != base[c]],
@@ -86,11 +88,11 @@ def part_b():
 
 
 def part_d():
-    w = {"low": 98851, "middle": 96649, "high": 92781}
+    w = RECORDS
     s = sum(w.values())
     out = []
     for d, rule in product((0.0, 0.02, 0.05), ("wilson_split", "exact_unsplit")):
-        pooled, separate, fixed = [], [], []
+        pooled, separate = [], []
         for n, q in product(NS, QS):
             qs = {"low": min(99, q + 100 * d), "middle": q, "high": q - 100 * d}
             P = {g: completion(n, rate(qs[g])) for g in G}
@@ -105,7 +107,7 @@ def part_d():
 
 
 def part_e():
-    w = {"low": 98851, "middle": 96649, "high": 92781}
+    w = RECORDS
     s = sum(w.values())
     cf = lambda f, n: math.ceil(round(f * n, 9))
     floors = {"0.5/0.7": (None, .5, .7), "0.6/0.8": (None, .6, .8), "0.7/0.9": (None, .7, .9),
@@ -120,10 +122,10 @@ def part_e():
             d = {(n, q, g): choose(k[n, q], n, g, rule, tmin=tm(g, n)) for n in NS for q in QS for g in G}
             cov = sum(w[c[2]] for c in d if d[c]) / (15 * s)
             cfh = sum(d[n, q, "high"] is not None for n in NS for q in QS) / 15
+            unsafe = sum(1 for c, t in d.items() if t and completion(c[0], rate(c[1]))[t] < PMIN[c[2]])
             out[f"{name}|{rule}"] = dict(expected=total(rows), selected=sum(t is not None for t in d.values()),
                                          coverage=cov, cf_high=cfh, gain=cov - cfh,
-                                         full=sum(d[c] == c[0] for c in d),
-                                         unsafe_primary=sum(1 for c, t in d.items() if t and completion(c[0], rate(c[1]))[t] < PMIN[c[2]]))
+                                         full=sum(d[c] == c[0] for c in d), unsafe_primary=unsafe)
     return out
 
 
@@ -147,9 +149,11 @@ MAPS = {"0/0.5/1": (0, .5, 1), "0/0.25/0.5": (0, .25, .5), "0/0/0": (0, 0, 0)}
 
 
 def part_g():
-    logs = {(n, q): statistics.fmean(tr.calibration_counts(n, q / 100, tr.BASE_SEED)) / n for n in NS for q in QS}
+    logs = {(n, q): statistics.fmean(tr.calibration_counts(n, q / 100, tr.BASE_SEED)) / n
+            for n in NS for q in QS}
     out = []
-    for mp, a, pref, w4, src in product(MAPS, (.5, 1., 2.), ("tmin", "0.8n", "n"), (.15, .45, .70), ("log", "0.92")):
+    settings = product(MAPS, (.5, 1., 2.), ("tmin", "0.8n", "n"), (.15, .45, .70), ("log", "0.92"))
+    for mp, a, pref, w4, src in settings:
         miss = full = single = 0
         for n, q in product(NS, QS):
             P = completion(n, rate(q))
@@ -187,7 +191,7 @@ def part_h():
         t = []
         for _ in range(20000):
             s = time.perf_counter()
-            best = None
+            best = None   # the selection step itself: keep the largest passing candidate
             for x in range(tm, n + 1):
                 if counts[x] >= cut:
                     best = x
@@ -202,7 +206,8 @@ if __name__ == "__main__":
     A = res["A"]
     for r, v in A["expected"].items():
         p = A["primary"][r]
-        print(r, {k: round(x, 5) for k, x in v.items()}, "| primary", p["selected"], p["unsafe"], p["equals_oracle"], round(100 * p["coverage"], 2), p["full"], p["changed"])
+        print(r, {k: round(x, 5) for k, x in v.items()}, "| primary", p["selected"], p["unsafe"],
+              p["equals_oracle"], round(100 * p["coverage"], 2), p["full"], p["changed"])
     print({m: {g: {r: v[0] for r, v in d.items()} for g, d in x.items()} for m, x in A["critical"].items()})
     for c, v in A["pilot"].items(): print(c, {r: x for r, x in v.items() if r != "point"})
     for b in res["B"]: print({k: round(v, 4) for k, v in b.items()})

@@ -34,9 +34,9 @@ python3 ../../scripts/check_local_nodes.py tcp_runs/seed-202612151
 ```
 
 The same environment as the main study is enough. With the packages in
-`requirements-lock.txt` (NumPy 2.3.4, SciPy 1.18.1) and with the versions of
-the recorded runs (NumPy 1.26.4, SciPy 1.14.1), every output matches the
-stored files exactly, apart from run times.
+`requirements-lock.txt` (NumPy 2.3.4, SciPy 1.18.1) every printed result and
+every integer matches the stored files; stored decimals can differ in the last
+digits (at most 5e-14 relative), and run times differ.
 
 ## Random streams
 
