@@ -1,7 +1,0 @@
-Server listening on 0.0.0.0 port 22.
-Server listening on :: port 22.
-kex_exchange_identification: Connection closed by remote host
-Connection closed by 172.17.0.1 port 60990
-Accepted publickey for paper2 from 172.17.0.1 port 61004 ssh2: ED25519 SHA256:9qhBN8Nl2P7qGFBPZ3i1uZbJrSVrsBE1plgVZR+uVWs
-Received disconnect from 172.17.0.1 port 61004:11: disconnected by user
-Disconnected from user paper2 172.17.0.1 port 61004
