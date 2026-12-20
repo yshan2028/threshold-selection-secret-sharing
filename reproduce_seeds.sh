@@ -1,5 +1,5 @@
 #!/bin/sh
-# Optional: rerun the twelve further seeds of Section 6 and compare them with
+# Optional: rerun the twelve further seeds of Section 7.1 and compare them with
 # results_seeds/. Takes about 10-20 minutes.
 #
 #   sh reproduce_seeds.sh            run in the pinned Docker image

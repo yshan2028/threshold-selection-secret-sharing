@@ -44,7 +44,7 @@ Use Python 3.12. The simulation, calibration, decisions and all intervals
 except the pooled bootstrap use only the Python standard library and do not
 depend on the package versions. On macOS the last binary digit of a few Wilson
 bounds can differ from the Linux image (largest difference seen: 1.3e-14),
-and 56 anti-aliased pixels of Figure 2 differ by one intensity level; both
+and 56 anti-aliased pixels of one figure differ by one intensity level; both
 are within the comparison tolerances.
 
 ## Seeds

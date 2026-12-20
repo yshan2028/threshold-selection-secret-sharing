@@ -61,7 +61,7 @@ python3 scripts/verify_outputs.py       # 从 results/ 重新计算关键数字�
 | 三次 AWS 运行的门限、拒绝和完成情况完全相同（6.1 节） | 表 8 | 对每次运行执行 `check_cloud_pilot.py` |
 | 除遗漏率升高十倍的情形外，推荐设置在每个重放场景下完成至少 91.9% 的已接受请求（6.2 节） | 表 9 | `replay.py` |
 | 另外 12 个种子的 502 次选择没有一次违反要求（7.1 节） | `results_seeds/summary.csv` | `reproduce_seeds.sh` |
-| 请求内相关和跨请求相关下的结果（7.3 至 7.5 节） | 图 5、表 11 | `e2a_exact.py`、`run_e2ab.py`、`blocks.py` |
+| 请求内相关和跨请求相关下的结果（7.3 和 7.5 节） | 图 5、表 11 | `e2a_exact.py`、`run_e2ab.py`、`blocks.py` |
 
 **怎样算一致。** `reproduce.sh` 要求 CSV 或 JSON 数值的相对差不超过 1e-12，PNG 每个像素相差不超过一个灰度级，文本文件必须完全相同（见 [docs/reproduction.md](docs/reproduction.md)）。所有随机抽样都用固定种子，所以用锁定版本重跑得到的是相同的数字，而不只是接近。2026 年 12 月 20 日在 x86_64 Linux（Python 3.12、NumPy 1.26.4、SciPy 1.14.1）上重跑了 `supplementary/` 中的全部脚本，除记录运行时间和机器名的字段外，与保存的输出完全一致。云端运行因网络时延不同无法完全重复，核对程序会从保存的记录重新计算每个决策和结果。
 

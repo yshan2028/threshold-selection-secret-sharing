@@ -64,7 +64,7 @@ All parameters and seed formulas are at the top of `scripts/threshold_rule.py`.
 | Thresholds, refusals and completions were identical across the three AWS runs (Section 6.1) | Table 8 | `check_cloud_pilot.py` on each run |
 | The recommended setting completes at least 91.9% of accepted requests in every replayed scenario except a tenfold omission rise (Section 6.2) | Table 9 | `replay.py` |
 | No requirement violation across 502 selections from 12 further seeds (Section 7.1) | `results_seeds/summary.csv` | `reproduce_seeds.sh` |
-| Results under correlated responses and serial correlation (Sections 7.3 to 7.5) | Fig. 5, Table 11 | `e2a_exact.py`, `run_e2ab.py`, `blocks.py` |
+| Results under correlated responses and serial correlation (Sections 7.3 and 7.5) | Fig. 5, Table 11 | `e2a_exact.py`, `run_e2ab.py`, `blocks.py` |
 
 **What counts as a match.** `reproduce.sh` accepts a CSV or JSON value if it
 differs by at most 1e-12 (relative) and a PNG pixel if it differs by at most
