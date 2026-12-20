@@ -1,0 +1,21 @@
+{
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Shan, Yingqing",
+      "affiliation": "Universiti Utara Malaysia",
+      "orcid": "0000-0003-2203-7157"
+    },
+    {
+      "name": "Kasiran, Mohd Khairudin",
+      "affiliation": "Universiti Utara Malaysia",
+      "orcid": "0000-0001-6653-6543"
+    },
+    {
+      "name": "Wan Abdullah, Wan Aida Nadia",
+      "affiliation": "Universiti Utara Malaysia",
+      "orcid": "0000-0002-9302-0806"
+    }
+  ],
+  "license": "MIT"
+}
